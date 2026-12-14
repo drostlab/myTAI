@@ -95,7 +95,7 @@ output](tai-gallery_files/figure-html/unnamed-chunk-6-1.png)
     ## =======================
     ## Method: Flat Line Test 
     ## Test statistic: 0.0446168 
-    ## P-value: 0.3941258 
+    ## P-value: 0.204226 
     ## Alternative hypothesis: greater 
     ## Data: Embryogenesis 2019
 
@@ -114,12 +114,12 @@ stat_flatline_test](tai-gallery_files/figure-html/unnamed-chunk-8-1.png)
 
     ## summary statistics
     ## ------
-    ## min:  0.0009216962   max:  1.040242 
-    ## median:  0.03601258 
-    ## mean:  0.0941052 
-    ## estimated sd:  0.1861266 
-    ## estimated skewness:  3.853383 
-    ## estimated kurtosis:  18.93423
+    ## min:  0.0007280232   max:  0.4913639 
+    ## median:  0.03389961 
+    ## mean:  0.05445491 
+    ## estimated sd:  0.07628083 
+    ## estimated skewness:  4.130649 
+    ## estimated kurtosis:  25.04213
 
 ``` r
 
@@ -146,7 +146,7 @@ output](tai-gallery_files/figure-html/unnamed-chunk-10-1.png)
     ## =======================
     ## Method: Reductive Hourglass Test 
     ## Test statistic: -0.03191036 
-    ## P-value: 0.2416396 
+    ## P-value: 0.1386327 
     ## Alternative hypothesis: greater 
     ## Data: Embryogenesis 2019
 

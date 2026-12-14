@@ -95,9 +95,8 @@ divergence index (TDI) and transcriptome specificity index (TSI). These
 and other index-based methods use the same framework as TAI, aside from
 the method to give a factor or numeric value to each gene (e.g. gene age
 for TAI).</p>
-<div class="note">
-<p>The good news is that <code>myTAIv2</code> is rather flexible; both
-<code>BulkPhyloExpressionSet</code> and
+<div class="tip">
+<p>Both <code>BulkPhyloExpressionSet</code> and
 <code>ScPhyloExpressionSet</code> objects can accommodate other indices,
 along with most of the <code>myTAIv2</code> functions.</p>
 <p>Users can simply follow the workflow outlined in <a href="tai-stats.html">statistical tests</a>, <a href="tai-transform.html">transformations</a> along with most of the <a href="tai-gallery.html">plotting functionalities</a>, using non-TAI
@@ -111,7 +110,7 @@ data.</p>
 2012</a>) uses deciled dNdS values for each gene and summarises this
 information across all genes at a given stage (analogous to TAI) to
 quantify the overall transcriptome ‘divergence’.</p>
-<div class="note">
+<div class="tip">
 <p>For the vast majority of genes, the dNdS values are below 1
 (i.e. purifying selection). Therefore, while TDI is called transcriptome
 <em>divergence</em> index, TDI can be thought to capture the degree of
@@ -119,7 +118,7 @@ purifying selection (<a href="https://www.nature.com/articles/s41586-024-08059-8
 et al. 2024</a>).</p>
 </div>
 <p>R packages such as <a href="https://github.com/drostlab/orthologr" class="external-link"><code>orthologr</code></a>
-can facilitate dNdS estimation and <a href="https://drostlab.github.io/orthologr/articles/divergence_stratigraphy.html" class="external-link">divergence-stratigraphy</a>
+supports dNdS estimation and <a href="https://drostlab.github.io/orthologr/articles/divergence_stratigraphy.html" class="external-link">divergence-stratigraphy</a>
 computation used in the TDI approach.</p>
 <details><summary>
 Example TDI workflow using mock data
@@ -137,7 +136,7 @@ at a given sample
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>
 (e.g. a biological replicate for a developmental stage), and
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mrow><mi>d</mi><mi>s</mi></mrow><mi>i</mi></msub><annotation encoding="application/x-tex">{ds}_i</annotation></semantics></math>
-is the evolutionary age of gene
+is the divergence stratum of gene
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>.</p>
 <p>Like TAI, for developmental time-course data,
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mrow><mi>T</mi><mi>D</mi><mi>I</mi></mrow><mi>s</mi></msub><annotation encoding="application/x-tex">{TDI}_s</annotation></semantics></math>
@@ -155,9 +154,8 @@ is the TDI for a given cell or cell type (if pseudo-bulked).</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://drostlab.github.io/myTAI/">myTAI</a></span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="st">"example_phyex_set_old"</span><span class="op">)</span></span></code></pre></div>
-<p>Now we create the mock dataset, where we assign a value between 1 and
-10 for all genes. This is the same distribution of values as the
-<code>divergence strata</code>.</p>
+<p>We assign each gene a random value between 1 and 10, mimicking the
+distribution of <code>divergence strata</code>.</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># this is a mock divergence strata dataset</span></span>
 <span><span class="co"># we assign a value between 1 and 10 for all genes</span></span>
@@ -170,35 +168,33 @@ is the TDI for a given cell or cell type (if pseudo-bulked).</p>
 <span>    <span class="va">example_phyex_set_old</span><span class="op">@</span><span class="va">expression</span> <span class="op">|&gt;</span> </span>
 <span>    <span class="fu"><a href="https://rdrr.io/r/base/as.data.frame.html" class="external-link">as.data.frame</a></span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span> </span>
 <span>    <span class="fu">tibble</span><span class="fu">::</span><span class="fu"><a href="https://tibble.tidyverse.org/reference/rownames.html" class="external-link">rownames_to_column</a></span><span class="op">(</span>var <span class="op">=</span> <span class="st">"GeneID"</span><span class="op">)</span></span></code></pre></div>
-<p>Now we construct the input data.frame for
-<code><a href="../reference/as_BulkPhyloExpressionSet.html">as_BulkPhyloExpressionSet()</a></code></p>
+<p>Build the input <code>data.frame</code> for
+<code><a href="../reference/as_BulkPhyloExpressionSet.html">as_BulkPhyloExpressionSet()</a></code>:</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">example_phyex_set_tdi.df</span> <span class="op">&lt;-</span></span>
 <span>    <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>phylorank <span class="op">=</span> <span class="va">example_divergence_strata</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>    <span class="fu">tibble</span><span class="fu">::</span><span class="fu"><a href="https://tibble.tidyverse.org/reference/rownames.html" class="external-link">rownames_to_column</a></span><span class="op">(</span>var <span class="op">=</span> <span class="st">"GeneID"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>    <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span><span class="va">phylorank</span>, <span class="va">GeneID</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>    <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate-joins.html" class="external-link">left_join</a></span><span class="op">(</span><span class="va">example_expression</span>, by <span class="op">=</span> <span class="st">"GeneID"</span><span class="op">)</span></span></code></pre></div>
-<p>Create the <code>BulkPhyloExpressionSet</code>.</p>
+<p>Create the <code>BulkPhyloExpressionSet</code>:</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">example_phyex_set_tdi</span> <span class="op">&lt;-</span> </span>
 <span>    <span class="fu">myTAI</span><span class="fu">::</span><span class="fu"><a href="../reference/as_BulkPhyloExpressionSet.html">as_BulkPhyloExpressionSet</a></span><span class="op">(</span></span>
 <span>        <span class="va">example_phyex_set_tdi.df</span>,</span>
 <span>        name <span class="op">=</span> <span class="st">"Example TDI data"</span>,</span>
 <span>        index_type <span class="op">=</span> <span class="st">"TDI"</span><span class="op">)</span></span></code></pre></div>
-<p>plot away!</p>
+<p>Plot the TDI profile:</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">myTAI</span><span class="fu">::</span><span class="fu"><a href="../reference/plot_signature.html">plot_signature</a></span><span class="op">(</span><span class="va">example_phyex_set_tdi</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">## Computing: [========================================] 100% (done)</span></span></code></pre>
 <p><img src="other-strata_files/figure-html/unnamed-chunk-5-1.png" class="r-plt" alt="plot signature function output for mock TDI data" width="576" style="display: block; margin: auto;"></p>
-<p>Looks interesting right?</p>
-<p>… although as you can expect from the
-<code><a href="../reference/stat_flatline_test.html">myTAI::stat_flatline_test()</a></code>, because we assigned random
-values, the overall pattern doesn’t deviate from a flat line.</p>
+<p>Because the values are random, the profile does not deviate from a
+flat line (<code><a href="../reference/stat_flatline_test.html">myTAI::stat_flatline_test()</a></code>).</p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">myTAI</span><span class="fu">::</span><span class="fu"><a href="../reference/stat_flatline_test.html">stat_flatline_test</a></span><span class="op">(</span><span class="va">example_phyex_set_tdi</span><span class="op">)</span></span></code></pre></div>
 <p><img src="other-strata_files/figure-html/unnamed-chunk-6-1.png" class="r-plt" alt="stat_flatline_test function output" width="480" style="display: block; margin: auto;"></p>
 
-<div class="note">
+<div class="tip">
 <p>The dNdS values are not without issues. For example, it is important
 to choose an appropriate evolutionary distance to pairwise align and
 compare nucleotide sequences. Too close results in no meaningful
@@ -228,7 +224,7 @@ at a given sample
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>
 (e.g. a biological replicate for a developmental stage), and
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mrow><mi>t</mi><mi>s</mi></mrow><mi>i</mi></msub><annotation encoding="application/x-tex">{ts}_i</annotation></semantics></math>
-is the evolutionary age of gene
+is the expression specificity score of gene
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>.</p>
 <p>Like TAI, for developmental time-course data,
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mrow><mi>T</mi><mi>S</mi><mi>I</mi></mrow><mi>s</mi></msub><annotation encoding="application/x-tex">{TSI}_s</annotation></semantics></math>
@@ -244,9 +240,8 @@ is the TSI for a given cell or cell type (if pseudo-bulked).</p>
 specificity.</p>
 <div class="tip">
 <p>You can re-use the same workflow as for TDI that we have shown above.
-The only differences are that (1) you need to give each gene the
-expression specificity score and not divergence strata, and (2) you will
-be using real data not the mock dataset!</p>
+The only differences are that you need to give each gene the expression
+specificity score and not divergence strata.</p>
 </div>
 <p>For TSI, accurate inference of expression specificity is key.</p>
 <p>According to <a href="https://doi.org/10.1093/bib/bbw008" class="external-link">Kryuchkova-Mostacci &amp;
@@ -262,9 +257,7 @@ decile the <em>tau</em> values (similar to deciled dNdS for
 divergence-strata) to enable analogous comparisons to TAI.</p>
 <div class="important">
 <p>Regardless of the measures chosen for expression specificity/breadth,
-the estimates improve with data quality (i.e. number of RNA-seq samples)
-and quantity (i.e. diversity of the sampling such as multiple tissues
-and stages, and low or no technical noise).</p>
+the estimates improve with more data.</p>
 </div>
 </div>
 <div class="section level2">
@@ -278,15 +271,12 @@ where
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
 is a value (factor or numeric) assigned to each gene, you can even
 invent new ‘indices’.</p>
-<p>Looking forward to seeing what can be done!</p>
 </div>
 <div class="section level2">
 <h2 id="summary">Summary<a class="anchor" aria-label="anchor" href="#summary"></a>
 </h2>
-<p>You might wonder - why so many transcriptome indices? TAI, TDI, TSI,
-TPI and other such indices provide <strong>complementary</strong> views
-on the transcriptome evolution patterns. For more details on their
-biological interpretation, please check these studies for <a href="https://www.nature.com/articles/nature09632" class="external-link"><code>TAI</code></a>,
+<p>Different indices capture <strong>complementary</strong> aspects of
+transcriptome evolution. For their biological interpretation, see <a href="https://www.nature.com/articles/nature09632" class="external-link"><code>TAI</code></a>,
 <a href="https://www.nature.com/articles/nature11394" class="external-link"><code>TDI</code></a>,
 <a href="https://www.nature.com/articles/s41586-024-08059-8" class="external-link"><code>TSI</code></a>,
 <a href="https://doi.org/10.1093/molbev/msw044" class="external-link"><code>TPI</code></a>,

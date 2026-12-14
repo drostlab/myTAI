@@ -85,11 +85,9 @@
 <p>As noted in the vignette <a href="tai-stats.html"><code>Statistical testing with myTAI</code></a>,
 RNA-seq data transformation (e.g. log2 transformation) can affect the
 results of the tests and the overall TAI (as well as TDI, TSI and
-analogous) profile. There has been a lively debate around this topic
-(see <a href="https://doi.org/10.1371/journal.pgen.1003476" class="external-link">Piasecka et
+analogous) profile. The choice is debated (see <a href="https://doi.org/10.1371/journal.pgen.1003476" class="external-link">Piasecka et
 al. (2013)</a> and <a href="https://doi.org/10.1093/gbe/evy177" class="external-link">Liu
-&amp; Robinson-Rechavi (2018)</a> for more information).</p>
-<p>How can we use this to our advantage?</p>
+&amp; Robinson-Rechavi (2018)</a>).</p>
 <p>The <code>myTAI</code> package provides a flexible framework to apply
 different transformations to the expression data in a
 <code>PhyloExpressionSet</code> object. This allows you to evaluate the
@@ -122,40 +120,35 @@ due to RNA-seq transformations.</p>
 <span><span class="fu">myTAI</span><span class="fu">::</span><span class="fu"><a href="../reference/plot_signature.html">plot_signature</a></span><span class="op">(</span><span class="va">example_phyex_set</span> <span class="op">|&gt;</span> <span class="fu">myTAI</span><span class="fu">::</span><span class="fu"><a href="../reference/tf.html">tf</a></span><span class="op">(</span>FUN <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/apply.html" class="external-link">apply</a></span><span class="op">(</span><span class="va">x</span>, <span class="fl">2</span>, <span class="fu">base</span><span class="fu">::</span><span class="va"><a href="https://rdrr.io/r/base/rank.html" class="external-link">rank</a></span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">## Computing: [========================================] 100% (done)</span></span></code></pre>
 <p><img src="tai-transform_files/figure-html/unnamed-chunk-3-1.png" class="r-plt" alt="plot_signature function output rank transform" width="576" style="display: block; margin: auto;"></p>
-<p>Indeed, <code>myTAIv2</code> is fitted with a single plotting
-function (<code><a href="../reference/plot_signature_transformed.html">myTAI::plot_signature_transformed()</a></code>) to evaluate
-the robustness of the patterns against multiple transformations,
-i.e.</p>
+<p><code><a href="../reference/plot_signature_transformed.html">myTAI::plot_signature_transformed()</a></code> compares many
+transformations in one plot:</p>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">myTAI</span><span class="fu">::</span><span class="fu"><a href="../reference/plot_signature_transformed.html">plot_signature_transformed</a></span><span class="op">(</span><span class="va">example_phyex_set</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">## Computing: [========================================] 100% (done)                         </span></span>
 <span><span class="co">## Computing: [========================================] 100% (done)</span></span></code></pre>
 <p><img src="tai-transform_files/figure-html/unnamed-chunk-4-1.png" class="r-plt" alt="plot_signature_transformed function output transform all" width="768" style="display: block; margin: auto;"></p>
-<p>See how different some of the transformations are! In general,
-though, the earlier stages are younger compared to the mid-stage. Across
-most transformations, the late-stage is younger compared to the
-mid-stage. This is consistent with the <code>molecular hourglass</code>
-model.</p>
+<p>The transformations differ visibly, but most keep early and late
+stages younger than the mid-stage, consistent with the
+<code>molecular hourglass</code> model.</p>
 <p>In addition, the p-values for various tests (default = flat line
 test) can be assessed through the <code><a href="../reference/tf_stability.html">myTAI::tf_stability()</a></code>
 function. The test can be changed with the
 <code>conservation_test</code> argument,
-e.g. <code>conservation_test = stat_flatline_test</code>,
-<code>conservation_test = stat_flatline_test</code> and so on.</p>
+e.g. <code>conservation_test = stat_flatline_test</code>, and so on.</p>
 <div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">tf_stability_res</span> <span class="op">&lt;-</span> <span class="fu">myTAI</span><span class="fu">::</span><span class="fu"><a href="../reference/tf_stability.html">tf_stability</a></span><span class="op">(</span><span class="va">example_phyex_set</span><span class="op">)</span></span></code></pre></div>
 <div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">tf_stability_res</span></span></code></pre></div>
 <pre><code><span><span class="co">##         none         sqrt         log2         rank </span></span>
-<span><span class="co">## 4.578879e-01 2.807996e-06 2.089737e-17 9.551565e-11</span></span></code></pre>
-<p>Here, we can see that the p-values for the flat line test are all
-below 0.05 for all transformations. This is reassuring as to the
-stability of the TAI profile across transformations.</p>
+<span><span class="co">## 4.394434e-01 9.659999e-05 8.965920e-08 5.609518e-36</span></span></code></pre>
+<p>The p-values for the flat line test are all below 0.05 for all
+transformations. This is reassuring as to the stability of the TAI
+profile across transformations.</p>
 <p>Indeed, within the <code><a href="../reference/plot_signature_transformed.html">myTAI::plot_signature_transformed()</a></code>
 function, we can also set the <code>conservation_test</code> parameter
 (e.g. <code>conservation_test = stat_flatline_test</code>) alongside the
 display for the p-values (<code>show_p_val = TRUE</code>), to get an
-all-in-one plot!</p>
+all-in-one plot.</p>
 <div class="tip">
 <p>If you are curious about the exact nature of the transformations used
 by <code><a href="../reference/plot_signature_transformed.html">myTAI::plot_signature_transformed()</a></code> and
@@ -201,7 +194,7 @@ Otherwise, the TAI profile is very stable.</p>
 <p>We could also filter genes based on other categories using:<br><code><a href="../reference/genes_top_variance.html">myTAI::genes_top_variance()</a></code> → get high variance genes.
 <code><a href="../reference/genes_top_mean.html">myTAI::genes_top_mean()</a></code> and
 <code><a href="../reference/genes_top_expr.html">myTAI::genes_top_expr()</a></code> → get highly expressed genes, like
-in in <code><a href="../reference/plot_signature_gene_quantiles.html">myTAI::plot_signature_gene_quantiles()</a></code><br><code><a href="../reference/genes_lowly_expressed.html">myTAI::genes_lowly_expressed()</a></code> → get lowly expressed
+in <code><a href="../reference/plot_signature_gene_quantiles.html">myTAI::plot_signature_gene_quantiles()</a></code><br><code><a href="../reference/genes_lowly_expressed.html">myTAI::genes_lowly_expressed()</a></code> → get lowly expressed
 genes</p>
 <details><summary>
 See filtering workflow
@@ -257,19 +250,9 @@ tested and will be documented in due time.</p>
 <div class="section level2">
 <h2 id="conclusion">Conclusion<a class="anchor" aria-label="anchor" href="#conclusion"></a>
 </h2>
-<p>The choice of RNA-seq data transformation (including no
-transformation) is an important and often overlooked aspect of gene
-expression data analysis. These choices may affect the results of the
-TAI (and related indices) profiles, as well as the <a href="tai-stats.html">statistical tests</a> and the interpretation of
-the data.</p>
-<p><code>myTAIv2</code> provides a powerful framework to apply various
-RNA-seq data transformations to <code>BulkPhyloExpressionSet</code> and
-<code>ScPhyloExpressionSet</code> objects. With this, we can use the
-transformed patterns to our advantage, namely, to evaluate the overall
-robustness of our patterns. We also explored the stability of the TAI
-profile after progressively removing the top expressed genes. Taken
-together, these analyses allow us to better understand the expression
-levels of genes that drive the TAI profile.</p>
+<p>Transformation choices can change TAI (and related index) profiles,
+as well as the <a href="tai-stats.html">statistical tests</a> and their
+interpretation.</p>
 <div class="important">
 <p>While we can perturb the TAI patterns <em>in silico</em>, nothing
 beats repeating experiments in the lab, with multiple biological

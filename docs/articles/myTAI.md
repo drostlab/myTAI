@@ -75,7 +75,7 @@ dataset](https://drostlab.github.io/myTAI/articles/phylo-expression-object.md).
 \
 
 Want to use myTAI on your data?\
-→ click on the icons 🧚 below.
+→ click on the icons below.
 
 ------------------------------------------------------------------------
 

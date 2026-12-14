@@ -26,8 +26,6 @@ myTAI::destroy_pattern(example_phyex_set)
 
 …
 
-This is a teaser.
-
 The
 [`myTAI::destroy_pattern()`](https://drostlab.github.io/myTAI/reference/destroy_pattern.md)
 requires the package `gataiR` which is still under development.
