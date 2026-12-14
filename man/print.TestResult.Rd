@@ -3,6 +3,10 @@
 \name{print.TestResult}
 \alias{print.TestResult}
 \title{Print Method for TestResult}
+\usage{
+## S7 method for class <myTAI::TestResult>
+\special{print(x, ...)}
+}
 \arguments{
 \item{x}{A TestResult object}
 

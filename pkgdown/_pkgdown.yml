@@ -79,6 +79,7 @@ reference:
       - BulkPhyloExpressionSet_from_df
       - ScPhyloExpressionSet_from_matrix
       - ScPhyloExpressionSet_from_seurat
+      - ScPhyloExpressionSet_from_sce
       - as_data_frame
       - check_PhyloExpressionSet
       - check_BulkPhyloExpressionSet

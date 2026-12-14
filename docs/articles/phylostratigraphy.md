@@ -48,7 +48,7 @@ diamond makedb \
  --taxonnames taxdump/names.dmp
 ```
 
-3.  Run [`GenEra`](https://github.com/josuebarrera/GenEra).  
+3.  Run [`GenEra`](https://github.com/josuebarrera/GenEra).\
 
 ``` bash
 genEra -q [query_sequences.fasta] -t [query_taxid] -b [path/to/nr] -d [path/to/taxdump]
@@ -71,10 +71,10 @@ $`{ps}_i`$ is the evolutionary age of gene $`i`$.
 
 For developmental time-course data, $`{TAI}_s`$ can be grouped for each
 stage (if replicate data exists) and compared across developmental
-stages to obtain the overall TAI profile.  
+stages to obtain the overall TAI profile.\
 For pairwise comparisons (see
 [📈](https://drostlab.github.io/myTAI/articles/tai-stats.md)),
-$`{TAI}_s`$ can be grouped as one of the conditions to be compared.  
+$`{TAI}_s`$ can be grouped as one of the conditions to be compared.\
 For single cell data, (see
 [📊](https://drostlab.github.io/myTAI/articles/phylo-expression-object.md)),
 $`{TAI}_s`$ is the TAI for a given cell or cell type (if pseudo-bulked).
@@ -407,11 +407,12 @@ reflect the ‘gene age’. This assumption draws parallels to the
 attributes than paralogues), which is heavily debated ([Gabaldon &
 Koonin 2013](https://www.nature.com/articles/nrg3456#Sec8); [Dunn et
 al., 2018](https://www.pnas.org/doi/abs/10.1073/pnas.1707515115);
-[Stamboulian et al., 2020](https://pubmed.ncbi.nlm.nih.gov/32657391/);
-etc.). In several cases, orthologues do not have more conserved
-attributes than paralogues. Indeed, ‘shifts’ or ‘substitutions’ in the
-expression profile of paralogues that arose before the species split are
-observed in single-cell studies ([Tarashansky et al.,
+[Stamboulian et al.,
+2020](https://doi.org/10.1093/bioinformatics/btaa468); etc.). In several
+cases, orthologues do not have more conserved attributes than
+paralogues. Indeed, ‘shifts’ or ‘substitutions’ in the expression
+profile of paralogues that arose before the species split are observed
+in single-cell studies ([Tarashansky et al.,
 2021](https://elifesciences.org/articles/66747); [Shafer et al.,
 2022](https://www.nature.com/articles/s41559-021-01580-3)).
 
@@ -514,7 +515,7 @@ appropriate for their biological question and pass this gene age
 inference table as input to `myTAIv2`.
 
 To do so, users need to follow the data format specification vignette to
-use their gene age inference information with `myTAIv2`:  
+use their gene age inference information with `myTAIv2`:\
 →
 [📊](https://drostlab.github.io/myTAI/articles/phylo-expression-object.md)
 
@@ -541,7 +542,7 @@ as described in this vignette and consider their strengths/limitation.
 
 For other methods that can assign an evolutionarily-informed or
 expression-informed index for each gene (analogous to TAI) such as TDI,
-TSI, etc., see here:  
+TSI, etc., see here:\
 → [🧬](https://drostlab.github.io/myTAI/articles/other-strata.md)
 
 Interested instead in studying a small set of genes and date their

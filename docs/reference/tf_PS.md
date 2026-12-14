@@ -47,6 +47,7 @@ Jaruwatana Sodai Lotharukpong and Lukas Maischak
 ## Examples
 
 ``` r
+
 # get the relative expression profiles for each phylostratum
 tfPES <- tf_PS(example_phyex_set, transform = "qr")
 ```

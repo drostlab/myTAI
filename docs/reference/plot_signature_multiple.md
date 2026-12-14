@@ -76,6 +76,8 @@ phyex_set <- example_phyex_set
 
 bulk_list <- c(phyex_set, 
   phyex_set |> remove_genes(phyex_set@gene_ids[1:5]))
+#> 
+Computing: [========================================] 100% (done)                         
 p <- plot_signature_multiple(bulk_list, legend_title = "Dataset")
 
 

@@ -63,10 +63,10 @@ $`{ds}_i`$ is the evolutionary age of gene $`i`$.
 
 Like TAI, for developmental time-course data, $`{TDI}_s`$ can be grouped
 for each stage (if replicate data exists) and compared across
-developmental stages to obtain the overall TDI profile.  
+developmental stages to obtain the overall TDI profile.\
 For pairwise comparisons (see
 [📈](https://drostlab.github.io/myTAI/articles/tai-stats.md)),
-$`{TDI}_s`$ can be grouped as one of the conditions to be compared.  
+$`{TDI}_s`$ can be grouped as one of the conditions to be compared.\
 For single cell data, (see
 [📊](https://drostlab.github.io/myTAI/articles/phylo-expression-object.md)),
 $`{TDI}_s`$ is the TDI for a given cell or cell type (if pseudo-bulked).
@@ -74,6 +74,7 @@ $`{TDI}_s`$ is the TDI for a given cell or cell type (if pseudo-bulked).
 ### Mock bulk RNA-seq dataset for TDI
 
 ``` r
+
 library(myTAI)
 data("example_phyex_set_old")
 ```
@@ -83,6 +84,7 @@ for all genes. This is the same distribution of values as the
 `divergence strata`.
 
 ``` r
+
 # this is a mock divergence strata dataset
 # we assign a value between 1 and 10 for all genes
 gene_names <- example_phyex_set_old@gene_ids
@@ -100,6 +102,7 @@ Now we construct the input data.frame for
 [`as_BulkPhyloExpressionSet()`](https://drostlab.github.io/myTAI/reference/as_BulkPhyloExpressionSet.md)
 
 ``` r
+
 example_phyex_set_tdi.df <-
     data.frame(phylorank = example_divergence_strata) |>
     tibble::rownames_to_column(var = "GeneID") |>
@@ -110,6 +113,7 @@ example_phyex_set_tdi.df <-
 Create the `BulkPhyloExpressionSet`.
 
 ``` r
+
 example_phyex_set_tdi <- 
     myTAI::as_BulkPhyloExpressionSet(
         example_phyex_set_tdi.df,
@@ -120,6 +124,7 @@ example_phyex_set_tdi <-
 plot away!
 
 ``` r
+
 myTAI::plot_signature(example_phyex_set_tdi)
 ```
 
@@ -136,6 +141,7 @@ because we assigned random values, the overall pattern doesn’t deviate
 from a flat line.
 
 ``` r
+
 myTAI::stat_flatline_test(example_phyex_set_tdi)
 ```
 
@@ -168,10 +174,10 @@ $`{ts}_i`$ is the evolutionary age of gene $`i`$.
 
 Like TAI, for developmental time-course data, $`{TSI}_s`$ can be grouped
 for each stage (if replicate data exists) and compared across
-developmental stages to obtain the overall TSI profile.  
+developmental stages to obtain the overall TSI profile.\
 For pairwise comparisons (see
 [📈](https://drostlab.github.io/myTAI/articles/tai-stats.md)),
-$`{TSI}_s`$ can be grouped as one of the conditions to be compared.  
+$`{TSI}_s`$ can be grouped as one of the conditions to be compared.\
 For single cell data, (see
 [📊](https://drostlab.github.io/myTAI/articles/phylo-expression-object.md)),
 $`{TSI}_s`$ is the TSI for a given cell or cell type (if pseudo-bulked).

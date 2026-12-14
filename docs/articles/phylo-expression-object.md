@@ -18,6 +18,7 @@ We will first focus on the `BulkPhyloExpressionSet` object, which is for
 bulk RNA-seq data.
 
 ``` r
+
 # inspect the object
 example_phyex_set
 ```
@@ -25,6 +26,7 @@ example_phyex_set
 More on `S7` and the `BulkPhyloExpressionSet` object
 
 ``` r
+
 S7::prop_names(example_phyex_set)
 ```
 
@@ -45,6 +47,7 @@ Show output
     ## [25] "bootstrapped_txis"
 
 ``` r
+
 # let's explore the properties using @
 # for example:
 example_phyex_set@strata |> head()
@@ -60,6 +63,7 @@ with `myTAIv2` functions. For example, if you try the
 function twice, i.e.
 
 ``` r
+
 myTAI::stat_flatline_test(example_phyex_set)
 myTAI::stat_flatline_test(example_phyex_set)
 ```
@@ -85,9 +89,8 @@ $`ps_i`$ is the evolutionary age of gene $`i`$.
 
 The necessary and sufficient information needed for creating a
 `BulkPhyloExpressionSet` (as well as a `ScPhyloExpressionSet`) object
-is:  
-(1) A matrix or data frame of gene expression values (genes x
-samples).  
+is:\
+(1) A matrix or data frame of gene expression values (genes x samples).\
 (2) A numerical value or factored string associated with each gene,
 typically gene age ranks or
 [`phylorank`](https://drostlab.github.io/myTAI/articles/phylostratigraphy.md)
@@ -122,6 +125,7 @@ In this example, we are using a dataset with only one entry per stage
 (no replicates).
 
 ``` r
+
 # let's explore the example expression dataset
 # for example:
 example_expression |> head()
@@ -153,6 +157,7 @@ Now we construct the input data.frame for
 [`as_BulkPhyloExpressionSet()`](https://drostlab.github.io/myTAI/reference/as_BulkPhyloExpressionSet.md)
 
 ``` r
+
 example_phyex_set.df |> head()
 example_phyex_set.df |> str()
 ```
@@ -187,10 +192,10 @@ Show output
 
 **Requirements for the input `data.frame` to the
 [`as_BulkPhyloExpressionSet()`](https://drostlab.github.io/myTAI/reference/as_BulkPhyloExpressionSet.md)
-function:**  
+function:**\
 column 1 contains the phylorank information, which can be either numeric
-or factors.  
-column 2 contains the gene identifier (here called `GeneID`).  
+or factors.\
+column 2 contains the gene identifier (here called `GeneID`).\
 column 3 onwards contain the expression data with the column titles
 being the developmental stages or the experimental conditions.
 
@@ -214,6 +219,7 @@ function to convert the correctly formatted input `data.frame` to a
 There you have it, a `BulkPhyloExpressionSet` object!
 
 ``` r
+
 example_phyex_set.remake
 ```
 
@@ -224,9 +230,9 @@ Show output
     ## Name: reconstituted phyex_set_old 
     ## Species: NA 
     ## Index type: TXI 
-    ## Identities : Zygote, Quadrant, Globular, Heart, Torpedo, Bent, Mature 
+    ## Stages : Zygote, Quadrant, Globular, Heart, Torpedo, Bent, Mature 
     ## Number of genes: 1757 
-    ## Number of identities : 7 
+    ## Number of stages : 7 
     ## Number of phylostrata: 19 
     ## Number of samples: 7 
     ## Samples per condition: 1 1 1 1 1 1 1
@@ -238,6 +244,7 @@ object using the `@` operator, for example:
 … and plot your transcriptome age index!
 
 ``` r
+
 example_phyex_set.remake |> 
     myTAI::plot_signature()
 ```
@@ -259,6 +266,7 @@ parameter to specify the grouping of replicates, i.e.
 ![PhyEx replicates overview](Figures/myTAI_phyex_group.png)
 
 ``` r
+
 colnames(example_phyex_set.df)
 ```
 
@@ -296,6 +304,7 @@ relevant metadata.
 overview](Figures/myTAI_scphyex_matrix.png)
 
 ``` r
+
 # Load the relevant packages
 library(dplyr)
 library(Seurat)
@@ -313,6 +322,7 @@ the rest of the columns as expression values for each cell. The
 `pbmc_raw` object is a data frame with gene expression data.
 
 ``` r
+
 head(pbmc_raw)
 ```
 
@@ -462,10 +472,12 @@ Show output
 Now, we create a Seurat object. i.e.
 
 ``` r
+
 pbmc_small <- CreateSeuratObject(counts = pbmc_raw)
 ```
 
 ``` r
+
 is(pbmc_small)
 ```
 
@@ -483,6 +495,7 @@ of `pbmc_small`.
 We will generate **random** phyloranks for each gene as integers.
 
 ``` r
+
 gene_names <- pbmc_small |> rownames()
 example_phylorank_sc <- 
     setNames(sample(1:10, length(gene_names), replace = TRUE), gene_names) |>
@@ -490,6 +503,7 @@ example_phylorank_sc <-
 ```
 
 ``` r
+
 example_phyex_set_sc <- 
     myTAI::ScPhyloExpressionSet_from_seurat(
         pbmc_small,
@@ -502,6 +516,7 @@ Here, we will go a bit deeper and cluster the `pbmc_small` object before
 integrating this to the `myTAIv2` workflow.
 
 ``` r
+
 # example workflow to cluster the single cell data
 pbmc_small <- Seurat::NormalizeData(pbmc_small)
 pbmc_small <- Seurat::FindVariableFeatures(pbmc_small, selection.method = "vst", nfeatures = 20)
@@ -522,6 +537,7 @@ pbmc_small.cluster <- Seurat::FindClusters(pbmc_small, resolution = 0.8)
     ## Elapsed time: 0 seconds
 
 ``` r
+
 example_phyex_set_sc.cluster <- 
     myTAI::ScPhyloExpressionSet_from_seurat(
         seurat = pbmc_small.cluster,
@@ -531,22 +547,16 @@ example_phyex_set_sc.cluster <-
 Now we have the `ScPhyloExpressionSet` object,
 
 ``` r
+
 example_phyex_set_sc.cluster
 ```
 
 … which you can now plot!
 
 ``` r
+
 myTAI::plot_signature(example_phyex_set_sc.cluster)
 ```
-
-    ## Warning: Using `size` aesthetic for lines was deprecated in ggplot2 3.4.0.
-    ## ℹ Please use `linewidth` instead.
-    ## ℹ The deprecated feature was likely used in the myTAI package.
-    ##   Please report the issue at <https://github.com/drostlab/myTAI/issues>.
-    ## This warning is displayed once per session.
-    ## Call `lifecycle::last_lifecycle_warnings()` to see where this warning was
-    ## generated.
 
     ## Computing: [========================================] 100% (done)
 

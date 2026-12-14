@@ -57,6 +57,15 @@ code, pre {
 .important::before { content: "⭐ "; }
 .error::before     { content: "🚫 "; }
 
+.tagline {
+  font-family: "Fira Mono", monospace;
+  font-size: 2.5rem;
+}
+
+@media (max-width: 576px) {
+  .tagline { font-size: 1.25rem; }
+}
+
 details {
   border-left: 4px solid #ddd;
   background: rgba(249, 249, 249, 0.2); /* 20% transparent */

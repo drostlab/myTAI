@@ -34,10 +34,12 @@ Here is a more extreme example of changes to the overall TAI pattern due
 to RNA-seq transformations.
 
 ``` r
+
 library(myTAI)
 ```
 
 ``` r
+
 data("example_phyex_set")
 # no transformation
 myTAI::plot_signature(example_phyex_set)
@@ -49,6 +51,7 @@ myTAI::plot_signature(example_phyex_set)
 transform](tai-transform_files/figure-html/unnamed-chunk-2-1.png)
 
 ``` r
+
 # rank transformation
 myTAI::plot_signature(example_phyex_set |> myTAI::tf(FUN = function(x) apply(x, 2, base::rank)))
 ```
@@ -64,11 +67,10 @@ to evaluate the robustness of the patterns against multiple
 transformations, i.e.
 
 ``` r
+
 myTAI::plot_signature_transformed(example_phyex_set)
 ```
 
-    ## Computing: [========================================] 100% (done)                         
-    ## Computing: [========================================] 100% (done)                         
     ## Computing: [========================================] 100% (done)                         
     ## Computing: [========================================] 100% (done)
 
@@ -88,15 +90,17 @@ e.g. `conservation_test = stat_flatline_test`,
 `conservation_test = stat_flatline_test` and so on.
 
 ``` r
+
 tf_stability_res <- myTAI::tf_stability(example_phyex_set)
 ```
 
 ``` r
+
 tf_stability_res
 ```
 
-    ##         none         sqrt         log2         rank          vst         rlog 
-    ## 5.225205e-01 4.467333e-03 2.042186e-13 2.661653e-17 2.170954e-07 7.846328e-18
+    ##         none         sqrt         log2         rank 
+    ## 4.578879e-01 2.807996e-06 2.089737e-17 9.551565e-11
 
 Here, we can see that the p-values for the flat line test are all below
 0.05 for all transformations. This is reassuring as to the stability of
@@ -122,18 +126,21 @@ To remove transformations, e.g. “rlog”, “rank”, “vst” from the list
 e.g.
 
 ``` r
+
 COUNT_TRANSFORMS_REMOVED <- COUNT_TRANSFORMS[!names(COUNT_TRANSFORMS) %in% c("rlog", "rank", "vst")]
 ```
 
 To add transformations, e.g.
 
 ``` r
+
 COUNT_TRANSFORMS_ADDED <- c(COUNT_TRANSFORMS, list(new_transform = function(x) x + 1))
 ```
 
 Then apply to tf_stability or plot_signature functions, e.g.
 
 ``` r
+
 myTAI::tf_stability(example_phyex_set, transformations = COUNT_TRANSFORMS_REMOVED)
 myTAI::plot_signature_transformed(example_phyex_set, transformations = COUNT_TRANSFORMS_REMOVED)
 ```
@@ -153,6 +160,7 @@ function. By default, the quantiles are set to `1`, `0.99`, `0.95`,
 the top 20% of expressed genes `quantile = 0.8`).
 
 ``` r
+
 myTAI::plot_signature_gene_quantiles(example_phyex_set)
 ```
 
@@ -163,20 +171,21 @@ From this, we can see that the most of the ‘bulge’ on the Bent Cotyledon
 stage is driven by a very few highly expressed genes. Otherwise, the TAI
 profile is very stable.
 
-We could also filter genes based on other categories using:  
+We could also filter genes based on other categories using:\
 [`myTAI::genes_top_variance()`](https://drostlab.github.io/myTAI/reference/genes_top_variance.md)
 → get high variance genes.
 [`myTAI::genes_top_mean()`](https://drostlab.github.io/myTAI/reference/genes_top_mean.md)
 and
 [`myTAI::genes_top_expr()`](https://drostlab.github.io/myTAI/reference/genes_top_expr.md)
 → get highly expressed genes, like in in
-[`myTAI::plot_signature_gene_quantiles()`](https://drostlab.github.io/myTAI/reference/plot_signature_gene_quantiles.md)  
+[`myTAI::plot_signature_gene_quantiles()`](https://drostlab.github.io/myTAI/reference/plot_signature_gene_quantiles.md)\
 [`myTAI::genes_lowly_expressed()`](https://drostlab.github.io/myTAI/reference/genes_lowly_expressed.md)
 → get lowly expressed genes
 
 See filtering workflow
 
 ``` r
+
 # get top 1% variance genes (default parameters)
 genes.top_var <- myTAI::genes_top_variance(example_phyex_set)
 # get top 1% expressed genes (default parameters)
@@ -190,6 +199,7 @@ Once you have a gene set, we can use
 to filter out genes in a given set:
 
 ``` r
+
 # removing top 1% variance genes
 example_phyex_set.rm_top_var <-
   myTAI::remove_genes(example_phyex_set, genes.top_var)
@@ -205,6 +215,7 @@ We could also use
 to keep the genes in a given set:
 
 ``` r
+
 # select top 1% expressed genes
 example_phyex_set.select_top_expr <- 
   myTAI::select_genes(example_phyex_set, genes.top_mean)
@@ -225,6 +236,7 @@ and
 respectively.
 
 ``` r
+
 # remove two genes (AT1G02780 & AT1G03880)
 example_phyex_set.select_goi <- 
   myTAI::remove_genes(example_phyex_set, c("AT1G02780", "AT1G03880"))
@@ -236,7 +248,7 @@ myTAI::plot_signature(example_phyex_set.select_goi)
 interest](tai-transform_files/figure-html/unnamed-chunk-14-1.png)
 
 For a more sophisticated workflow to extract genes that drive the TAI
-profile, check out this vignette  
+profile, check out this vignette\
 →
 [`Break TAI patterns using gaTAI`](https://drostlab.github.io/myTAI/articles/tai-breaker.md)
 

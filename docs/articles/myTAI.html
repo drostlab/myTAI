@@ -12,10 +12,10 @@
 <link rel="icon" sizes="any" href="../favicon.ico">
 <link rel="manifest" href="../site.webmanifest">
 <script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<link href="../deps/bootstrap-5.3.1/bootstrap.min.css" rel="stylesheet">
-<script src="../deps/bootstrap-5.3.1/bootstrap.bundle.min.js"></script><link href="../deps/Fira_Mono-0.4.10/font.css" rel="stylesheet">
-<link href="../deps/Fira_Code-0.4.10/font.css" rel="stylesheet">
-<link href="../deps/Fira_Sans-0.4.10/font.css" rel="stylesheet">
+<link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
+<script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/Fira_Mono-0.5.0/font.css" rel="stylesheet">
+<link href="../deps/Fira_Code-0.5.0/font.css" rel="stylesheet">
+<link href="../deps/Fira_Sans-0.5.0/font.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><link href="../extra.css" rel="stylesheet">
@@ -29,7 +29,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">myTAI</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.3.5</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.3.8</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -93,7 +93,7 @@
 <span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"myTAI"</span>, dependencies <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># or, the developer version containing the newest features</span></span>
-<span><span class="fu">devtools</span><span class="fu">::</span><span class="fu"><a href="https://remotes.r-lib.org/reference/install_github.html" class="external-link">install_github</a></span><span class="op">(</span><span class="st">"drostlab/myTAI"</span><span class="op">)</span></span>
+<span><span class="fu">devtools</span><span class="fu">::</span><span class="fu"><a href="https://devtools.r-lib.org/reference/install-deprecated.html" class="external-link">install_github</a></span><span class="op">(</span><span class="st">"drostlab/myTAI"</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># make sure myTAI version is &gt; 2.0.0</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/packageDescription.html" class="external-link">packageVersion</a></span><span class="op">(</span><span class="st">"myTAI"</span><span class="op">)</span></span></code></pre></div>
@@ -128,19 +128,19 @@ or with <a href="phylo-expression-object.html">your
 <h2 id="enjoy">3. Enjoy 🍹<a class="anchor" aria-label="anchor" href="#enjoy"></a>
 </h2>
 
-<p style="font-family: 'Fira Mono', monospace; font-size: 1.5rem;">
+<p style="font-family: 'Fira Mono', monospace; font-size: 1.25rem;">
 (and don’t forget to <a href="https://doi.org/10.1093/bioinformatics/btx835" class="external-link">cite</a>)
 </p>
 <p><br><br></p>
 <p><br><br></p>
 <p><br><br></p>
 <p><br><br></p>
-<p style="font-family: 'Fira Mono', monospace; font-size: 1.5rem;">
+<p style="font-family: 'Fira Mono', monospace; font-size: 1.25rem;">
 Want to use myTAI on your data?<br>
 → click on the icons 🧚 below.
 </p>
 <hr>
-<p style="font-family: 'Fira Mono', monospace; font-size: 1.5rem;">
+<p style="font-family: 'Fira Mono', monospace; font-size: 1.25rem;">
 <a href="phylo-expression-object.html">📊</a> Bring your datasets into
 myTAI.<br><a href="tai-stats.html">📈</a> Statistical analyses → learn about our
 permutation tests.<br><a href="tai-transform.html">🛡️</a> Check the robustness of your
@@ -154,9 +154,9 @@ evolutionary transcriptomic patterns.<br><a href="phylostratigraphy.html">📚</
 <p><br><br></p>
 <p><br><br></p>
 <p><br><br></p>
-<p style="font-family: 'Fira Mono', monospace; font-size: 1.5rem;">
+<p style="font-family: 'Fira Mono', monospace; font-size: 1.25rem;">
 Want to learn even more?<br>
-→ check out our vignettes under the <a href="index.html"><code>Articles</code></a> tab or the
+→ check out our vignettes under the <code>Articles</code> tab or the
 <code>Reference</code> tab for a list of functions and their
 documentation.
 </p>
@@ -175,7 +175,7 @@ documentation.
 </div>
 
 <div class="pkgdown-footer-right">
-  <p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.0.</p>
+  <p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.1.</p>
 </div>
 
     </footer>

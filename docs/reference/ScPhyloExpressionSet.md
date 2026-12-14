@@ -15,7 +15,7 @@ ScPhyloExpressionSet(
   name = "Phylo Expression Set",
   species = character(0),
   index_type = "TXI",
-  identities_label = "Identities",
+  identities_label = "Cell Type",
   gene_ids = character(0),
   null_conservation_sample_size = 5000L,
   .null_conservation_txis = NULL,
@@ -181,7 +181,7 @@ sc_set <- example_phyex_set_sc
 
 # Switch to different cell grouping
 sc_set@selected_idents <- "day"
-#> Loading required package: Matrix
+#> Loading required namespace: Matrix
 
 # Access pseudobulked data (computed au  tomatically)
 pseudobulk <- sc_set@expression_collapsed

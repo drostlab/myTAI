@@ -98,6 +98,8 @@ Functions to convert between dataframe and `BulkPhyloExpressionSet` or
   : Create Single-Cell PhyloExpressionSet from Expression Matrix
 - [`ScPhyloExpressionSet_from_seurat()`](https://drostlab.github.io/myTAI/reference/ScPhyloExpressionSet_from_seurat.md)
   : Convert Seurat Object to Single-Cell PhyloExpressionSet
+- [`ScPhyloExpressionSet_from_sce()`](https://drostlab.github.io/myTAI/reference/ScPhyloExpressionSet_from_sce.md)
+  : Convert SingleCellExperiment to Single-Cell PhyloExpressionSet
 - [`as_data_frame()`](https://drostlab.github.io/myTAI/reference/as_data_frame.md)
   : Convert BulkPhyloExpressionSet to Data Frame
 - [`check_PhyloExpressionSet()`](https://drostlab.github.io/myTAI/reference/check_PhyloExpressionSet.md)
@@ -217,7 +219,7 @@ Helper functions and metadata constants.
   : Save GATAI Analysis Results to PDF
 - [`gatai_animate_destruction()`](https://drostlab.github.io/myTAI/reference/gatai_animate_destruction.md)
   : Animate GATAI Destruction Process
-- [`print.TestResult`](https://drostlab.github.io/myTAI/reference/print.TestResult.md)
+- [`print()`](https://drostlab.github.io/myTAI/reference/print.TestResult.md)
   : Print Method for TestResult
 - [`rename_phyex_set()`](https://drostlab.github.io/myTAI/reference/rename_phyex_set.md)
   : Rename a PhyloExpressionSet

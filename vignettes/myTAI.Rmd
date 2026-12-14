@@ -70,7 +70,7 @@ or with [your `BulkPhyloExpressionSet` dataset](phylo-expression-object.html).
 <p style="font-family: 'Fira Mono', monospace; font-size: 2.5rem;">
 # 3. Enjoy 🍹
 </p>
-<p style="font-family: 'Fira Mono', monospace; font-size: 1.5rem;">
+<p style="font-family: 'Fira Mono', monospace; font-size: 1.25rem;">
 (and don't forget to [cite](https://doi.org/10.1093/bioinformatics/btx835))
 </p>
 
@@ -82,14 +82,14 @@ or with [your `BulkPhyloExpressionSet` dataset](phylo-expression-object.html).
 
 <br/><br/>
 
-<p style="font-family: 'Fira Mono', monospace; font-size: 1.5rem;">
+<p style="font-family: 'Fira Mono', monospace; font-size: 1.25rem;">
 Want to use myTAI on your data?   
 → click on the icons 🧚 below.
 </p>
 
 ---
 
-<p style="font-family: 'Fira Mono', monospace; font-size: 1.5rem;">
+<p style="font-family: 'Fira Mono', monospace; font-size: 1.25rem;">
 [📊](phylo-expression-object.html) Bring your datasets into myTAI.  
 [📈](tai-stats.html) Statistical analyses → learn about our permutation tests.  
 [🛡️](tai-transform.html) Check the robustness of your patterns.  
@@ -106,7 +106,7 @@ Want to use myTAI on your data?
 
 <br/><br/>
 
-<p style="font-family: 'Fira Mono', monospace; font-size: 1.5rem;">
+<p style="font-family: 'Fira Mono', monospace; font-size: 1.25rem;">
 Want to learn even more?   
 → check out our vignettes under the `Articles` tab or the `Reference` tab for a list of functions and their documentation.
 </p>

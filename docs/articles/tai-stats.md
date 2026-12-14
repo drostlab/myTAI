@@ -7,10 +7,12 @@ Let’s say you have your transcriptome age index
 pattern, e.g.
 
 ``` r
+
 library(myTAI)
 ```
 
 ``` r
+
 data("example_phyex_set_old")
 myTAI::plot_signature(example_phyex_set_old, show_p_val = FALSE)
 ```
@@ -26,11 +28,11 @@ With `myTAIv2`, we have introduced a suite of permutation-based
 statistical testing framework to test the significance of your TAI (as
 well as TDI, TSI and analogous) profiles.
 
-In this section, we will go through:  
+In this section, we will go through:\
 (1)
 [`myTAI::stat_flatline_test()`](https://drostlab.github.io/myTAI/reference/stat_flatline_test.md)
 which evaluates whether the observed TAI profile is significantly
-different from a flatline (i.e. no evolutionary trend).  
+different from a flatline (i.e. no evolutionary trend).\
 (2)
 [`myTAI::stat_reductive_hourglass_test()`](https://drostlab.github.io/myTAI/reference/stat_reductive_hourglass_test.md)
 which evaluates whether the observed TAI profile is significantly
@@ -40,7 +42,7 @@ hourglass hypothesis), as well as the reverse
 and tests of potential other evolutionary patterns such as
 [`myTAI::stat_early_conservation_test()`](https://drostlab.github.io/myTAI/reference/stat_early_conservation_test.md)
 and
-[`myTAI::stat_late_conservation_test()`](https://drostlab.github.io/myTAI/reference/stat_late_conservation_test.md).  
+[`myTAI::stat_late_conservation_test()`](https://drostlab.github.io/myTAI/reference/stat_late_conservation_test.md).\
 (3)
 [`myTAI::stat_pairwise_test()`](https://drostlab.github.io/myTAI/reference/stat_pairwise_test.md)
 which evaluates whether the TAI profiles of two groups of samples are
@@ -64,6 +66,7 @@ The flat line test tests the variance of the TAI (or equivalent) profile
 against a null distribution.
 
 ``` r
+
 myTAI::stat_flatline_test(example_phyex_set_old, plot_result = TRUE)
 ```
 
@@ -79,7 +82,7 @@ output](tai-stats_files/figure-html/unnamed-chunk-4-1.png)
     ## =======================
     ## Method: Flat Line Test 
     ## Test statistic: 0.03103926 
-    ## P-value: 5.848634e-07 
+    ## P-value: 3.184277e-05 
     ## Alternative hypothesis: greater 
     ## Data: Embryogenesis 2011
 
@@ -106,16 +109,19 @@ to help identify appropriate distribution families for the null sample
 data.
 
 ``` r
+
 res_flt <- myTAI::stat_flatline_test(example_phyex_set_old, plot_result = FALSE)
 ```
 
 ``` r
+
 myTAI::plot_cullen_frey(res_flt)
 ```
 
 Show output
 
 ``` r
+
 myTAI::plot_cullen_frey(res_flt)
 ```
 
@@ -124,12 +130,12 @@ stat_flatline_test](tai-stats_files/figure-html/unnamed-chunk-7-1.png)
 
     ## summary statistics
     ## ------
-    ## min:  0.0003103067   max:  0.01688975 
-    ## median:  0.002999041 
-    ## mean:  0.004106012 
-    ## estimated sd:  0.003870327 
-    ## estimated skewness:  1.917448 
-    ## estimated kurtosis:  6.649296
+    ## min:  0.000184309   max:  0.01612066 
+    ## median:  0.003708188 
+    ## mean:  0.00427439 
+    ## estimated sd:  0.003329299 
+    ## estimated skewness:  1.266993 
+    ## estimated kurtosis:  5.106806
 
 We can see that the null sample lies within the gamma distribution
 family, which is a good sign because the
@@ -155,12 +161,14 @@ using
 i.e.
 
 ``` r
+
 myTAI::plot_null_txi_sample(res_flt)
 ```
 
 Show output
 
 ``` r
+
 myTAI::plot_null_txi_sample(res_flt)
 ```
 
@@ -202,6 +210,7 @@ late stages. This can be achieved with the function
 [`myTAI::stat_reductive_hourglass_test()`](https://drostlab.github.io/myTAI/reference/stat_reductive_hourglass_test.md).
 
 ``` r
+
 modules <- list(early = 1:3, mid = 4:5, late = 6:7)
 myTAI::stat_reductive_hourglass_test(
   example_phyex_set_old, plot_result = TRUE,
@@ -218,7 +227,7 @@ output](tai-stats_files/figure-html/unnamed-chunk-11-1.png)
     ## =======================
     ## Method: Reductive Hourglass Test 
     ## Test statistic: 0.1111285 
-    ## P-value: 0.008791967 
+    ## P-value: 0.006227877 
     ## Alternative hypothesis: greater 
     ## Data: Embryogenesis 2011
 
@@ -234,12 +243,14 @@ normally-distributed, which the assumption for the
 [`myTAI::stat_reductive_hourglass_test()`](https://drostlab.github.io/myTAI/reference/stat_reductive_hourglass_test.md).
 
 ``` r
+
 res_flt <- myTAI::stat_reductive_hourglass_test(
   example_phyex_set_old, plot_result = FALSE,
   modules = modules)
 ```
 
 ``` r
+
 myTAI::plot_cullen_frey(res_flt)
 ```
 
@@ -248,12 +259,12 @@ stat_reductive_hourglass_test](tai-stats_files/figure-html/unnamed-chunk-13-1.pn
 
     ## summary statistics
     ## ------
-    ## min:  -0.1702348   max:  0.1282585 
-    ## median:  -0.04169454 
-    ## mean:  -0.03451902 
-    ## estimated sd:  0.06196705 
-    ## estimated skewness:  0.02654995 
-    ## estimated kurtosis:  3.140974
+    ## min:  -0.1652076   max:  0.1086379 
+    ## median:  -0.03816424 
+    ## mean:  -0.04302085 
+    ## estimated sd:  0.0623116 
+    ## estimated skewness:  -0.0621258 
+    ## estimated kurtosis:  2.708695
 
 Indeed it is!
 
@@ -266,6 +277,7 @@ mid-stage. This can be achieved with the function
 [`myTAI::stat_reverse_hourglass_test()`](https://drostlab.github.io/myTAI/reference/stat_reverse_hourglass_test.md).
 
 ``` r
+
 modules <- list(early = 1:3, mid = 4:5, late = 6:7)
 myTAI::stat_reverse_hourglass_test(
   example_phyex_set_old, plot_result = TRUE,
@@ -282,7 +294,7 @@ output](tai-stats_files/figure-html/unnamed-chunk-15-1.png)
     ## =======================
     ## Method: Reverse Hourglass Test 
     ## Test statistic: -0.2985458 
-    ## P-value: 0.9999943 
+    ## P-value: 0.9999937 
     ## Alternative hypothesis: greater 
     ## Data: Embryogenesis 2011
 
@@ -306,6 +318,7 @@ This test evaluates whether the TAI profile is significantly lower in
 the early stages.
 
 ``` r
+
 modules <- list(early = 1:3, mid = 4:5, late = 6:7)
 myTAI::stat_early_conservation_test(
   example_phyex_set_old, plot_result = TRUE,
@@ -322,7 +335,7 @@ output](tai-stats_files/figure-html/unnamed-chunk-17-1.png)
     ## =======================
     ## Method: Early Conservation Test 
     ## Test statistic: -0.1111285 
-    ## P-value: 0.8455715 
+    ## P-value: 0.8758115 
     ## Alternative hypothesis: greater 
     ## Data: Embryogenesis 2011
 
@@ -340,6 +353,7 @@ function
 i.e.
 
 ``` r
+
 modules <- list(early = 1:3, mid = 4:5, late = 6:7)
 myTAI::stat_late_conservation_test(
   example_phyex_set_old, plot_result = TRUE,
@@ -356,7 +370,7 @@ output](tai-stats_files/figure-html/unnamed-chunk-19-1.png)
     ## =======================
     ## Method: Late Conservation Test 
     ## Test statistic: -0.2985458 
-    ## P-value: 0.9998538 
+    ## P-value: 0.9995743 
     ## Alternative hypothesis: greater 
     ## Data: Embryogenesis 2011
 
@@ -388,6 +402,7 @@ compare the TAI profiles of these two groups using the
 function.
 
 ``` r
+
 modules <- list(contrast1 = 1:4, contrast2 = 5:7)
 myTAI::stat_pairwise_test(
   example_phyex_set_old, plot_result = TRUE,
@@ -405,7 +420,7 @@ output](tai-stats_files/figure-html/unnamed-chunk-21-1.png)
     ## =======================
     ## Method: Pairwise Test 
     ## Test statistic: -0.0942979 
-    ## P-value: 0.9609805 
+    ## P-value: 0.9382481 
     ## Alternative hypothesis: greater 
     ## Data: Embryogenesis 2011
 
