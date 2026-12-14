@@ -71,7 +71,7 @@ The necessary and sufficient information needed for creating a `BulkPhyloExpress
 
 <img src="Figures/myTAI_phyex.png" 
      alt="PhyEx overview" 
-     class="img-fluid d-block mx-auto" />
+     class="img-fluid d-block mx-auto" style="max-width: 100%; height: auto; display: block; margin: 0 auto;" />
 
 ### Loading raw data
 
@@ -179,7 +179,7 @@ This is exactly the case for the new `example_phyex_set` dataset (not like `exam
 
 <img src="Figures/myTAI_phyex_group.png" 
      alt="PhyEx replicates overview" 
-     class="img-fluid d-block mx-auto" />
+     class="img-fluid d-block mx-auto" style="max-width: 100%; height: auto; display: block; margin: 0 auto;" />
 
 ```{r message = FALSE, echo = FALSE}
 data("example_phyex_set") # not data("example_phyex_set_old")
@@ -241,10 +241,10 @@ You can then use the `ScPhyloExpressionSet_from_seurat()` or `ScPhyloExpressionS
 
 <img src="Figures/myTAI_scphyex_seurat.png" 
      alt="scPhyEx overview" 
-     class="img-fluid d-block mx-auto" />
+     class="img-fluid d-block mx-auto" style="max-width: 100%; height: auto; display: block; margin: 0 auto;" />
 <img src="Figures/myTAI_scphyex_matrix.png" 
      alt="scPhyEx overview" 
-     class="img-fluid d-block mx-auto" />
+     class="img-fluid d-block mx-auto" style="max-width: 100%; height: auto; display: block; margin: 0 auto;" />
 
 ```{r message = FALSE, warning=FALSE, eval = requireNamespace("Seurat", quietly = TRUE)}
 # Load the relevant packages

@@ -59,7 +59,7 @@ or with [your `BulkPhyloExpressionSet` dataset](phylo-expression-object.html).
 
 <img src="Figures/myTAI_phyex.png" 
      alt="PhyEx overview" 
-     class="img-fluid d-block mx-auto" />
+     class="img-fluid d-block mx-auto" style="max-width: 100%; height: auto; display: block; margin: 0 auto;" />
 
 <br/><br/>
 
