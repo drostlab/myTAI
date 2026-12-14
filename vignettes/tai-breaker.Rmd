@@ -27,7 +27,5 @@ myTAI::destroy_pattern(example_phyex_set)
 ...
 
 :::{.tip}
-This is a teaser.
-
 The `myTAI::destroy_pattern()` requires the package `gataiR` which is still under development.
 :::

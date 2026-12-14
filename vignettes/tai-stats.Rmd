@@ -26,7 +26,7 @@ But how can you test if this pattern is significant?
 
 With `myTAIv2`, we have introduced a suite of permutation-based statistical testing framework to test the significance of your TAI (as well as TDI, TSI and analogous) profiles.
 
-In this section, we will go through:  
+This vignette covers:  
 (1) `myTAI::stat_flatline_test()` which evaluates whether the observed TAI profile is significantly different from a flatline (i.e. no evolutionary trend).  
 (2) `myTAI::stat_reductive_hourglass_test()` which evaluates whether the observed TAI profile is significantly different from an hourglass pattern (i.e. consistent with the molecular hourglass hypothesis), as well as the reverse `myTAI::stat_reverse_hourglass_test()` and tests of potential other evolutionary patterns such as `myTAI::stat_early_conservation_test()` and `myTAI::stat_late_conservation_test()`.   
 (3) `myTAI::stat_pairwise_test()` which evaluates whether the TAI profiles of two groups of samples are significantly different from each other.    
@@ -51,7 +51,7 @@ myTAI::stat_flatline_test(example_phyex_set_old, plot_result = TRUE)
 
 We can see a histogram of the **null** distribution (along with the fitted null distribution) and the **observed** variance. In text, we can see the summary test statistics of the flat line test. The plots are created by default but you can also turn `plot_result = FALSE` to not plot the results of the test. 
 
-In this example, we can see that the pattern significantly deviates from a flat line (i.e. no variance).
+In this example, the pattern deviates significantly from a flat line (i.e. no variance).
 
 :::{.tip}
 The `myTAI::stat_flatline_test()` is a good first step to evaluating the evolutionary signals in your transcriptomic data.
@@ -124,11 +124,11 @@ myTAI::stat_reductive_hourglass_test(
 ```
 </details>
 
-In this example, we can see that the TAI pattern is consistent with the molecular hourglass model, as the observed TAI profile is significantly different from the null distribution.
+In this example, the TAI pattern is consistent with the molecular hourglass model, as the observed TAI profile is significantly different from the null distribution.
 
 <details> <summary>Cullen and Frey plot</summary>
 
-We can also check the Cullen and Frey plot (though I have put this under a details tag to not clutter the output) to see if the null sample is normally-distributed, which the assumption for the `myTAI::stat_reductive_hourglass_test()`.
+We can also check the Cullen and Frey plot to see if the null sample is normally-distributed, which is the assumption for the `myTAI::stat_reductive_hourglass_test()`.
 
 ```{r message = FALSE, warning = FALSE}
 res_flt <- myTAI::stat_reductive_hourglass_test(
@@ -139,8 +139,6 @@ res_flt <- myTAI::stat_reductive_hourglass_test(
 ```{r message = FALSE, warning = FALSE, fig.height=5, fig.width=5, fig.alt="plot_cullen_frey function output for stat_reductive_hourglass_test", dev.args = list(bg = 'transparent'), fig.align='center'}
 myTAI::plot_cullen_frey(res_flt)
 ```
-
-Indeed it is!
 
 </details>
 
@@ -164,11 +162,11 @@ myTAI::stat_reverse_hourglass_test(
 ```
 </details>
 
-As we can see from the p-values of the one-tailed test, the TAI profile does not support the reverse hourglass pattern, i.e. the TAI values are not higher in the mid-stage. This is not surprisingly given the results of the `myTAI::stat_reductive_hourglass_test()`.
+The p-values of the one-tailed test show that the TAI profile does not support the reverse hourglass pattern, i.e. the TAI values are not higher in the mid-stage. This is expected given the results of the `myTAI::stat_reductive_hourglass_test()`.
 
 ### Early conservation test
 
-Another potential pattern of so-called "ontogeny-phylogeny" correlation is `early conservation`, which has a long history in evolutionary developmental biology. This pattern suggests that early developmental stages are more conserved across species, while later stages show more variability.
+Early conservation, another proposed "ontogeny-phylogeny" pattern, suggests that early developmental stages are more conserved across species, while later stages show more variability.
 
 To test for the early conservation pattern, we can use the function `myTAI::stat_early_conservation_test()`. This test evaluates whether the TAI profile is significantly lower in the early stages.
 
@@ -238,13 +236,11 @@ myTAI::stat_pairwise_test(
 ```
 </details>
 
-In this mock example, we can see that the TAI profile of the control group (`contrast1`) is not significantly higher than the treatment group (`contrast2`), indicating that the perturbation has no effect on the TAI profile. The p-value is significant, and the observed TAI profile is significantly different from the null distribution.
+In this mock example, the TAI profile of the control group (`contrast1`) is not significantly higher than the treatment group (`contrast2`), indicating that the perturbation has no effect on the TAI profile.
 
 ## Summary
 
-In this section, we have introduced the statistical testing framework of `myTAIv2` to evaluate the significance of TAI patterns. With this, we can address the question "is my TAI pattern significant?" in a statistically-informed manner.
-
-We have also introduced the Cullen and Frey plot to help identify appropriate distribution families for the null sample data, as well as the null distribution visualisation to inspect the permutation test results.
+This vignette introduced the permutation-based tests in `myTAIv2` for assessing whether TAI patterns are significant, along with the Cullen and Frey plot and null distribution visualisation for inspecting them.
 
 :::{.tip}
 It should be noted, however, that the results of the tests may be sensitive to the grouping of developmental stages or experimental conditions. This *a priori* information should be handled with care.

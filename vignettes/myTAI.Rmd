@@ -84,7 +84,7 @@ or with [your `BulkPhyloExpressionSet` dataset](phylo-expression-object.html).
 
 <p style="font-family: 'Fira Mono', monospace; font-size: 1.25rem;">
 Want to use myTAI on your data?   
-→ click on the icons 🧚 below.
+→ click on the icons below.
 </p>
 
 ---
