@@ -18,14 +18,6 @@ code, pre {
   margin-bottom: 0;
 }
 
-.note {
-  border-left: 4px solid #0073e6;
-  background: rgba(231, 243, 255, 0.2);
-  padding: 0.5em;
-  margin-top: 0;
-  margin-bottom: 0;
-}
-
 .tip {
   border-left: 4px solid #28a745;
   background: rgba(232, 248, 240, 0.2);
@@ -50,11 +42,10 @@ code, pre {
   margin-bottom: 0;
 }
 
-.note::before      { content: "ℹ️ "; }
 .tip::before       { content: "💡 "; }
 .warning::before   { content: "⚠️ "; }
 .caution::before   { content: "❗ "; }
-.important::before { content: "⭐ "; }
+.important::before { content: "⚠️ "; }
 .error::before     { content: "🚫 "; }
 
 .tagline {
