@@ -17,7 +17,7 @@ Genomic phylostratigraphy is a method to date the evolutionary emergence of a gi
 
 The output can be fed into `myTAIv2` and, combined with expression data, is used to compute the transcriptome age index (`TAI`). More specifically, gene age inference generates a table storing the gene age in the first column and the corresponding gene id of the organism of interest in the second column. This table is named _phylostratigraphic map_ (or _phylomap_).
 
-:::{.note}
+:::{.tip}
 For quick users, there are several recent software developed for gene age inference such as [`GenEra`](https://github.com/josuebarrera/GenEra) and [`oggmap`](https://github.com/kullrich/oggmap).
 
 <details> <summary>Example `GenEra` workflow</summary>

@@ -11,11 +11,12 @@ We hope these plots can inspire your analysis!
 `example_phyex_set` is an example `BulkPhyloExpressionSet` object.
 
 To learn more about bringing your dataset into myTAI, follow this
-vignette here:  
+vignette here:\
 →
 [📊](https://drostlab.github.io/myTAI/articles/phylo-expression-object.md)
 
 ``` r
+
 library(myTAI); library(S7); library(ggplot2); library(patchwork)
 data("example_phyex_set")
 ```
@@ -23,6 +24,7 @@ data("example_phyex_set")
 #### myTAI plots can be modified as a ggplot2 object.
 
 ``` r
+
 myTAI::plot_signature(example_phyex_set, 
                       show_p_val = TRUE, 
                       conservation_test = stat_flatline_test,
@@ -35,6 +37,7 @@ myTAI::plot_signature(example_phyex_set,
 stat_flatline_test](tai-gallery_files/figure-html/unnamed-chunk-2-1.png)
 
 ``` r
+
 module_info <- list(early = 1:3, mid = 4:6, late = 7:8)
 myTAI::plot_signature(example_phyex_set,
                       show_p_val = TRUE,
@@ -48,16 +51,15 @@ stat_reductive_hourglass_test](tai-gallery_files/figure-html/unnamed-chunk-3-1.p
 
 #### Transformation and robustness checks
 
-See more here:  
+See more here:\
 → [🛡️](https://drostlab.github.io/myTAI/articles/tai-transform.md)
 
 ``` r
+
 myTAI::plot_signature_transformed(
   example_phyex_set)
 ```
 
-    ## Computing: [========================================] 100% (done)                         
-    ## Computing: [========================================] 100% (done)                         
     ## Computing: [========================================] 100% (done)                         
     ## Computing: [========================================] 100% (done)                         
     ## Computing: [========================================] 100% (done)
@@ -66,6 +68,7 @@ myTAI::plot_signature_transformed(
 output](tai-gallery_files/figure-html/unnamed-chunk-4-1.png)
 
 ``` r
+
 myTAI::plot_signature_gene_quantiles(
   example_phyex_set)
 ```
@@ -75,10 +78,11 @@ output](tai-gallery_files/figure-html/unnamed-chunk-5-1.png)
 
 #### Statistical tests and plotting results
 
-See more here:  
+See more here:\
 → [📈](https://drostlab.github.io/myTAI/articles/tai-stats.md)
 
 ``` r
+
 myTAI::stat_flatline_test(
   example_phyex_set, plot_result = TRUE)
 ```
@@ -91,15 +95,17 @@ output](tai-gallery_files/figure-html/unnamed-chunk-6-1.png)
     ## =======================
     ## Method: Flat Line Test 
     ## Test statistic: 0.0446168 
-    ## P-value: 0.5355739 
+    ## P-value: 0.204226 
     ## Alternative hypothesis: greater 
     ## Data: Embryogenesis 2019
 
 ``` r
+
 res_flt <- myTAI::stat_flatline_test(example_phyex_set, plot_result = FALSE)
 ```
 
 ``` r
+
 myTAI::plot_cullen_frey(res_flt)
 ```
 
@@ -108,14 +114,15 @@ stat_flatline_test](tai-gallery_files/figure-html/unnamed-chunk-8-1.png)
 
     ## summary statistics
     ## ------
-    ## min:  0.001759994   max:  2.310455 
-    ## median:  0.05782675 
-    ## mean:  0.1457052 
-    ## estimated sd:  0.3651816 
-    ## estimated skewness:  5.044146 
-    ## estimated kurtosis:  30.38556
+    ## min:  0.0007280232   max:  0.4913639 
+    ## median:  0.03389961 
+    ## mean:  0.05445491 
+    ## estimated sd:  0.07628083 
+    ## estimated skewness:  4.130649 
+    ## estimated kurtosis:  25.04213
 
 ``` r
+
 myTAI::plot_null_txi_sample(res_flt) +
   ggplot2::guides(x =  guide_axis(angle = 90))
 ```
@@ -124,6 +131,7 @@ myTAI::plot_null_txi_sample(res_flt) +
 stat_flatline_test](tai-gallery_files/figure-html/unnamed-chunk-9-1.png)
 
 ``` r
+
 module_info <- list(early = 1:3, mid = 4:6, late = 7:8)
 myTAI::stat_reductive_hourglass_test(
   example_phyex_set, plot_result = TRUE,
@@ -138,13 +146,14 @@ output](tai-gallery_files/figure-html/unnamed-chunk-10-1.png)
     ## =======================
     ## Method: Reductive Hourglass Test 
     ## Test statistic: -0.03191036 
-    ## P-value: 0.2772082 
+    ## P-value: 0.1386327 
     ## Alternative hypothesis: greater 
     ## Data: Embryogenesis 2019
 
 #### Average gene expression level by phylostratum
 
 ``` r
+
 myTAI::plot_strata_expression(example_phyex_set)
 ```
 
@@ -154,6 +163,7 @@ output](tai-gallery_files/figure-html/unnamed-chunk-11-1.png)
 `plot_strata_expression` with scaled y axis
 
 ``` r
+
 myTAI::plot_strata_expression(example_phyex_set) +
   ggplot2::scale_y_log10() +
   ggplot2::labs(x = "Expression aggregated by mean (log-scaled)")
@@ -165,6 +175,7 @@ ggplot2](tai-gallery_files/figure-html/unnamed-chunk-12-1.png)
 `plot_strata_expression` with explicit transformation
 
 ``` r
+
 library(patchwork)
 p1 <- myTAI::plot_strata_expression(example_phyex_set |> myTAI::tf(log1p))
 
@@ -184,20 +195,22 @@ operator in R. `|>` is basically the same as `%>%`.
 #### Contribution to the overall TAI by phylostratum
 
 ``` r
+
 myTAI::plot_contribution(example_phyex_set)
 ```
 
 ![plot_contribution function
 output](tai-gallery_files/figure-html/unnamed-chunk-14-1.png)
 
-Curious about methods to obtain gene age information? See more here:  
+Curious about methods to obtain gene age information? See more here:\
 → [📚](https://drostlab.github.io/myTAI/articles/phylostratigraphy.md)
 
 For other analogous methods to assign evolutionary or expression
-information to each gene for TDI, TSI etc., see here:  
+information to each gene for TDI, TSI etc., see here:\
 → [🧬](https://drostlab.github.io/myTAI/articles/other-strata.md)
 
 ``` r
+
 myTAI::plot_distribution_expression(example_phyex_set)
 ```
 
@@ -222,6 +235,7 @@ gives the overall $`{TAI}_s`$ )
 developmental stages against a reference stage (default is stage 1).
 
 ``` r
+
 myTAI::plot_distribution_pTAI_qqplot(example_phyex_set)
 ```
 
@@ -231,6 +245,7 @@ output](tai-gallery_files/figure-html/unnamed-chunk-16-1.png)
 #### Phylostratum distribution
 
 ``` r
+
 myTAI::plot_distribution_strata(example_phyex_set@strata) /
 myTAI::plot_distribution_strata(
   example_phyex_set@strata,
@@ -245,6 +260,7 @@ output](tai-gallery_files/figure-html/unnamed-chunk-17-1.png)
 #### Expression heatmap
 
 ``` r
+
 myTAI::plot_gene_heatmap(example_phyex_set)
 ```
 
@@ -252,6 +268,7 @@ myTAI::plot_gene_heatmap(example_phyex_set)
 default](tai-gallery_files/figure-html/unnamed-chunk-18-1.png)
 
 ``` r
+
 myTAI::plot_gene_heatmap(example_phyex_set, cluster_rows = TRUE, show_reps=TRUE, show_gene_ids=TRUE, top_p=0.005)
 ```
 
@@ -259,6 +276,7 @@ myTAI::plot_gene_heatmap(example_phyex_set, cluster_rows = TRUE, show_reps=TRUE,
 clustered](tai-gallery_files/figure-html/unnamed-chunk-19-1.png)
 
 ``` r
+
 myTAI::plot_gene_heatmap(example_phyex_set, cluster_rows = TRUE, show_reps=TRUE, top_p=0.005, std=FALSE, show_gene_ids=TRUE)
 ```
 
@@ -270,6 +288,7 @@ nonstd](tai-gallery_files/figure-html/unnamed-chunk-20-1.png)
 ##### At the gene level
 
 ``` r
+
 myTAI::plot_gene_space(example_phyex_set)
 ```
 
@@ -277,6 +296,7 @@ myTAI::plot_gene_space(example_phyex_set)
 output](tai-gallery_files/figure-html/unnamed-chunk-21-1.png)
 
 ``` r
+
 myTAI::plot_gene_space(example_phyex_set,colour_by = "strata")
 ```
 
@@ -286,6 +306,7 @@ strata](tai-gallery_files/figure-html/unnamed-chunk-22-1.png)
 ##### At the sample level
 
 ``` r
+
 myTAI::plot_sample_space(example_phyex_set) | myTAI::plot_sample_space(example_phyex_set, colour_by = "TXI")
 ```
 
@@ -293,6 +314,7 @@ myTAI::plot_sample_space(example_phyex_set) | myTAI::plot_sample_space(example_p
 TXI](tai-gallery_files/figure-html/unnamed-chunk-23-1.png)
 
 ``` r
+
 # we can even do a UMAP
 myTAI::plot_sample_space(example_phyex_set, method = "UMAP")
 ```
@@ -303,6 +325,7 @@ TXI](tai-gallery_files/figure-html/unnamed-chunk-24-1.png)
 #### Inspecting mean-variance relationship
 
 ``` r
+
 # highlighting top variance genes
 top_var_genes <- myTAI::genes_top_variance(example_phyex_set, top_p = 0.9995)
 p1 <- myTAI::plot_mean_var(example_phyex_set)
@@ -316,6 +339,7 @@ p1 + p2 + plot_annotation(title = "Mean-variance: simple vs. highlighted top var
 highlighted](tai-gallery_files/figure-html/unnamed-chunk-25-1.png)
 
 ``` r
+
 # with log transform and colouring by phylostratum
 myTAI::plot_mean_var(example_phyex_set |> myTAI::tf(log1p), 
                      colour_by = "strata") +
@@ -328,6 +352,7 @@ strata](tai-gallery_files/figure-html/unnamed-chunk-26-1.png)
 #### Individual gene expression profiles
 
 ``` r
+
 # side by side: manual coloring vs strata coloring
 p1 <- myTAI::plot_gene_profiles(example_phyex_set, max_genes = 10, colour_by = "manual")
 p2 <- myTAI::plot_gene_profiles(example_phyex_set, max_genes = 10, colour_by = "strata")
@@ -339,6 +364,7 @@ p1 + p2 + plot_annotation(title = "Gene profiles: manual vs. strata coloring")
 coloring](tai-gallery_files/figure-html/unnamed-chunk-27-1.png)
 
 ``` r
+
 # stage colouring with standardized log transformation
 myTAI::plot_gene_profiles(example_phyex_set, max_genes = 10, 
                           transformation = "std_log", colour_by = "stage")
@@ -348,6 +374,7 @@ myTAI::plot_gene_profiles(example_phyex_set, max_genes = 10,
 transformation](tai-gallery_files/figure-html/unnamed-chunk-28-1.png)
 
 ``` r
+
 # faceted by phylostratum
 myTAI::plot_gene_profiles(example_phyex_set, max_genes = 1000, 
                           colour_by = "strata", facet_by_strata = TRUE, show_set_mean = TRUE,
@@ -372,11 +399,13 @@ Let’s create an example single-cell dataset and explore the plotting
 capabilities:
 
 ``` r
+
 # Load example single-cell data
 data(example_phyex_set_sc)
 ```
 
 ``` r
+
 example_phyex_set_sc
 ```
 
@@ -401,6 +430,7 @@ example_phyex_set_sc
     ##   batch: Batch1, Batch2, Batch3
 
 ``` r
+
 # Check available identities
 cat("Available identities for plotting:\n")
 ```
@@ -408,12 +438,14 @@ cat("Available identities for plotting:\n")
     ## Available identities for plotting:
 
 ``` r
+
 print(example_phyex_set_sc@available_idents)
 ```
 
     ## [1] "groups"    "day"       "condition" "batch"
 
 ``` r
+
 # Set up custom color schemes for better visualization
 day_colors <- c("Day1" = "#3498db", "Day3" = "#2980b9", "Day5" = "#1f4e79", "Day7" = "#0d2a42")
 condition_colors <- c("Control" = "#27ae60", "Treatment" = "#e74c3c")
@@ -427,6 +459,7 @@ example_phyex_set_sc@idents_colours[["groups"]] <- group_colors
 #### Single-cell signature plots
 
 ``` r
+
 # Basic signature plot showing TXI distribution across cell types
 myTAI::plot_signature(example_phyex_set_sc)
 ```
@@ -435,6 +468,7 @@ myTAI::plot_signature(example_phyex_set_sc)
 basic](tai-gallery_files/figure-html/unnamed-chunk-34-1.png)
 
 ``` r
+
 # Plot without showing individual cells (just means)
 myTAI::plot_signature(example_phyex_set_sc, show_reps = FALSE)
 ```
@@ -443,6 +477,7 @@ myTAI::plot_signature(example_phyex_set_sc, show_reps = FALSE)
 cells](tai-gallery_files/figure-html/unnamed-chunk-35-1.png)
 
 ``` r
+
 # Plot TXI distribution by developmental day instead of cell type
 myTAI::plot_signature(example_phyex_set_sc, primary_identity = "day", show_p_val = FALSE)
 ```
@@ -451,6 +486,7 @@ myTAI::plot_signature(example_phyex_set_sc, primary_identity = "day", show_p_val
 day](tai-gallery_files/figure-html/unnamed-chunk-36-1.png)
 
 ``` r
+
 # Plot TXI distribution by experimental condition
 myTAI::plot_signature(example_phyex_set_sc, primary_identity = "condition", show_p_val=FALSE)
 ```
@@ -462,6 +498,7 @@ You can use a secondary identity for either coloring or faceting to
 create more informative plots:
 
 ``` r
+
 # Plot by day, colored by condition
 myTAI::plot_signature(example_phyex_set_sc, 
                      primary_identity = "day", 
@@ -473,6 +510,7 @@ myTAI::plot_signature(example_phyex_set_sc,
 coloring](tai-gallery_files/figure-html/unnamed-chunk-38-1.png)
 
 ``` r
+
 # Plot by day, faceted by condition
 myTAI::plot_signature(example_phyex_set_sc, 
                      primary_identity = "day", 
@@ -490,6 +528,7 @@ The gene heatmap function also works with single-cell data and can show
 individual cells or be aggregated:
 
 ``` r
+
 # Gene heatmap for single-cell data (aggregated by cell type)
 myTAI::plot_gene_heatmap(example_phyex_set_sc, top_p = 0.1, cluster_rows=TRUE)
 ```
@@ -498,6 +537,7 @@ myTAI::plot_gene_heatmap(example_phyex_set_sc, top_p = 0.1, cluster_rows=TRUE)
 single-cell](tai-gallery_files/figure-html/unnamed-chunk-40-1.png)
 
 ``` r
+
 # Gene heatmap showing individual cells (subsampled)
 myTAI::plot_gene_heatmap(example_phyex_set_sc, show_reps = TRUE, max_cells_per_type = 10, top_p = 0.05, cluster_rows=TRUE)
 ```
@@ -506,6 +546,7 @@ myTAI::plot_gene_heatmap(example_phyex_set_sc, show_reps = TRUE, max_cells_per_t
 cells](tai-gallery_files/figure-html/unnamed-chunk-41-1.png)
 
 ``` r
+
 # Change identity to "day" and plot heatmap grouped by developmental time
 example_sc_by_day <- example_phyex_set_sc
 example_sc_by_day@selected_idents <- "day"

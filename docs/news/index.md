@@ -1,6 +1,38 @@
 # Changelog
 
+## myTAI 2.3.8
+
+CRAN release: 2026-11-20
+
+- new `ScPhyloExpressionSet_from_sce` to build a `ScPhyloExpressionSet`
+  from a `SingleCellExperiment`, including monocle3 `cell_data_set`
+  ([\#81](https://github.com/drostlab/myTAI/issues/81))
+- `ScPhyloExpressionSet_from_seurat` no longer computes PCA/UMAP on
+  import. Reductions are now computed on demand, using the top 2000
+  variable genes and truncated PCA (with `irlba` if installed), with
+  UMAP on the PCs. The `seed` argument was removed
+- `plot_signature(..., facet_by_secondary = TRUE)` now uses the primary
+  identity’s colours
+- compatibility with S7 1.0.0: constructor documentation and package
+  lifecycle hooks
+- replace deprecated ggplot2 `size` with `linewidth` for lines
+
+## myTAI 2.3.7
+
+CRAN release: 2026-08-24
+
+- remove `ggtext` dependency
+
+## myTAI 2.3.6
+
+CRAN release: 2026-05-28
+
+- taxonomy.Rmd vignette no longer queries online databases, so it builds
+  without internet (fixes CRAN check error)
+
 ## myTAI 2.3.5
+
+CRAN release: 2026-02-05
 
 - added functions `get_strata_legend` and `get_phylomap`
 - removed faulty dynamic links from documentation
@@ -297,6 +329,7 @@ To migrate from myTAI 1.x to 2.0:
 1.  **Convert data format**:
 
     ``` r
+
     # Old format (data.frame)
     old_phyex <- PhyloExpressionSetExample
 
@@ -307,6 +340,7 @@ To migrate from myTAI 1.x to 2.0:
 2.  **Update function calls**:
 
     ``` r
+
     # Old syntax
     PlotSignature(phyex_set, TestStatistic = "FlatLineTest")
 
@@ -317,6 +351,7 @@ To migrate from myTAI 1.x to 2.0:
 3.  **Access computed properties**:
 
     ``` r
+
     # Old syntax
     tai_values <- TAI(phyex_set)
 
@@ -539,7 +574,7 @@ CRAN release: 2017-07-03
   ExpressionSet is violated
 
 - adapt `PlotContribution()` to new version of `dplyr` where
-  [`summarise_each()`](https://dplyr.tidyverse.org/reference/summarise_each.html)
+  [`summarise_each()`](https://dplyr.tidyverse.org/reference/defunct-each.html)
   is deprecated.
 
 Error message occurring after new `dplyr` release was:
@@ -550,7 +585,7 @@ Error message occurring after new `dplyr` release was:
     PlotContribution(DivergenceExpressionSetExample, legendName = “DS”)
     produced messages.
 
-[`summarise_each()`](https://dplyr.tidyverse.org/reference/summarise_each.html)
+[`summarise_each()`](https://dplyr.tidyverse.org/reference/defunct-each.html)
 is deprecated. Use
 [`summarise_all()`](https://dplyr.tidyverse.org/reference/summarise_all.html),
 [`summarise_at()`](https://dplyr.tidyverse.org/reference/summarise_all.html)
@@ -558,7 +593,7 @@ or
 [`summarise_if()`](https://dplyr.tidyverse.org/reference/summarise_all.html)
 instead. To map `funs` over all variables, use
 [`summarise_all()`](https://dplyr.tidyverse.org/reference/summarise_all.html)
-[`summarise_each()`](https://dplyr.tidyverse.org/reference/summarise_each.html)
+[`summarise_each()`](https://dplyr.tidyverse.org/reference/defunct-each.html)
 is deprecated. Use
 [`summarise_all()`](https://dplyr.tidyverse.org/reference/summarise_all.html),
 [`summarise_at()`](https://dplyr.tidyverse.org/reference/summarise_all.html)

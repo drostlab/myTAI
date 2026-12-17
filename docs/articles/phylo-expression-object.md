@@ -7,17 +7,16 @@ to the new [`S7 OOP system`](https://rconsortium.github.io/S7/) to
 facilitate fast and flexible computation for evolutionary
 transcriptomics analyses.
 
-To illustrate this, we will use the example data `example_phyex_set`.
-The `BulkPhyloExpressionSet` and `ScPhyloExpressionSet` objects are
-designed to store gene expression data along with associated metadata
-such as gene age information (or
-[`phylorank`](https://drostlab.github.io/myTAI/articles/phylostratigraphy.md)),
-experiment type and other relevant properties.
+`BulkPhyloExpressionSet` (bulk RNA-seq) and `ScPhyloExpressionSet`
+(single-cell) store expression data together with gene age
+([`phylorank`](https://drostlab.github.io/myTAI/articles/phylostratigraphy.md)),
+experiment type and other metadata. We use the bundled
+`example_phyex_set` throughout.
 
-We will first focus on the `BulkPhyloExpressionSet` object, which is for
-bulk RNA-seq data.
+We start with the bulk case.
 
 ``` r
+
 # inspect the object
 example_phyex_set
 ```
@@ -25,6 +24,7 @@ example_phyex_set
 More on `S7` and the `BulkPhyloExpressionSet` object
 
 ``` r
+
 S7::prop_names(example_phyex_set)
 ```
 
@@ -45,6 +45,7 @@ Show output
     ## [25] "bootstrapped_txis"
 
 ``` r
+
 # let's explore the properties using @
 # for example:
 example_phyex_set@strata |> head()
@@ -52,23 +53,16 @@ example_phyex_set@gene_ids |> head()
 example_phyex_set@expression[1:4,1:5]
 ```
 
-See how rich this `BulkPhyloExpressionSet` object is!
-
-The `BulkPhyloExpressionSet` is designed to ensure efficient interaction
-with `myTAIv2` functions. For example, if you try the
-[`myTAI::stat_flatline_test()`](https://drostlab.github.io/myTAI/reference/stat_flatline_test.md)
-function twice, i.e.
+The S7 object caches computed results. For example, the second call
+below reuses the permutations from the first and returns immediately
+(see [statistical
+testing](https://drostlab.github.io/myTAI/articles/tai-stats.md)).
 
 ``` r
+
 myTAI::stat_flatline_test(example_phyex_set)
 myTAI::stat_flatline_test(example_phyex_set)
 ```
-
-you will notice that the permutations are already pre-computed for the
-second run so that you don’t need to wait a couple of seconds again.
-Note, we will get to the `stat_flatline_test` function in the
-[statistical testing
-vignette](https://drostlab.github.io/myTAI/articles/tai-stats.md).
 
 But how do you get your `.tsv` and `.csv` files and convert your
 `data.frame` and `tibble` to a S7 `BulkPhyloExpressionSet` object?
@@ -83,11 +77,8 @@ $`ps_i`$ is the evolutionary age of gene $`i`$.
 
 ## Constructing BulkPhyloExpressionSet and ScPhyloExpressionSet
 
-The necessary and sufficient information needed for creating a
-`BulkPhyloExpressionSet` (as well as a `ScPhyloExpressionSet`) object
-is:  
-(1) A matrix or data frame of gene expression values (genes x
-samples).  
+Building either object requires:\
+(1) A matrix or data frame of gene expression values (genes x samples).\
 (2) A numerical value or factored string associated with each gene,
 typically gene age ranks or
 [`phylorank`](https://drostlab.github.io/myTAI/articles/phylostratigraphy.md)
@@ -101,27 +92,22 @@ for `TSI` etc.).
 
 ### Loading raw data
 
-The raw outputs of (1) gene expression quantification and (2) gene age
-inference can typically be found in the form of a tab-separated `.tsv`
-or comma-separated `.csv` file format. One useful package to do this is
-`readr`, using the functions
-[`readr::read_csv()`](https://readr.tidyverse.org/reference/read_delim.html)
+Expression and gene age tables are usually `.tsv` or `.csv` files. Read
+them with
+[`readr::read_tsv()`](https://readr.tidyverse.org/reference/read_delim.html)
 or
-[`readr::read_tsv()`](https://readr.tidyverse.org/reference/read_delim.html).
-For `.csv` files, if
 [`readr::read_csv()`](https://readr.tidyverse.org/reference/read_delim.html)
-doesn’t work, try
-[`readr::read_csv2()`](https://readr.tidyverse.org/reference/read_delim.html)
-in European locales.
+([`readr::read_csv2()`](https://readr.tidyverse.org/reference/read_delim.html)
+for European-locale CSVs).
 
 ### Mock (bulk) dataset for BulkPhyloExpressionSet
 
 #### Bulk RNA-seq data without replicates
 
-In this example, we are using a dataset with only one entry per stage
-(no replicates).
+This dataset has one column per developmental stage and no replicates.
 
 ``` r
+
 # let's explore the example expression dataset
 # for example:
 example_expression |> head()
@@ -144,15 +130,14 @@ Show output
     ## 5 13198.600
     ## 6 14051.317
 
-As you can see, there is one column as the gene identifier and the rest
-of the columns are the expression values for each developmental stage.
-Instead of developmental stage, one can also use experimental
-conditions, e.g. `control`, `treatment`, etc.
+Columns can equally be experimental conditions, e.g. `control` and
+`treatment`.
 
 Now we construct the input data.frame for
 [`as_BulkPhyloExpressionSet()`](https://drostlab.github.io/myTAI/reference/as_BulkPhyloExpressionSet.md)
 
 ``` r
+
 example_phyex_set.df |> head()
 example_phyex_set.df |> str()
 ```
@@ -187,33 +172,27 @@ Show output
 
 **Requirements for the input `data.frame` to the
 [`as_BulkPhyloExpressionSet()`](https://drostlab.github.io/myTAI/reference/as_BulkPhyloExpressionSet.md)
-function:**  
+function:**\
 column 1 contains the phylorank information, which can be either numeric
-or factors.  
-column 2 contains the gene identifier (here called `GeneID`).  
+or factors.\
+column 2 contains the gene identifier (here called `GeneID`).\
 column 3 onwards contain the expression data with the column titles
 being the developmental stages or the experimental conditions.
 
-The example `example_phyex_set.df` is now formatted to meet the
-requirements for the
-[`as_BulkPhyloExpressionSet()`](https://drostlab.github.io/myTAI/reference/as_BulkPhyloExpressionSet.md)
-function.
+`example_phyex_set.df` meets these requirements.
 
-The
 [`BulkPhyloExpressionSet_from_df()`](https://drostlab.github.io/myTAI/reference/BulkPhyloExpressionSet_from_df.md)
-function will automatically detect the first column as the phylorank and
-the second column as the gene identifier. If your data is structured
-differently, you can reassign the columns accordingly using
-[`dplyr::relocate()`](https://dplyr.tidyverse.org/reference/relocate.html).
+expects phylorank in column 1 and gene ID in column 2. Reorder with
+[`dplyr::relocate()`](https://dplyr.tidyverse.org/reference/relocate.html)
+if yours differ.
 
 Now, we can use the
 [`BulkPhyloExpressionSet_from_df()`](https://drostlab.github.io/myTAI/reference/BulkPhyloExpressionSet_from_df.md)
 function to convert the correctly formatted input `data.frame` to a
 `BulkPhyloExpressionSet` object.
 
-There you have it, a `BulkPhyloExpressionSet` object!
-
 ``` r
+
 example_phyex_set.remake
 ```
 
@@ -224,20 +203,18 @@ Show output
     ## Name: reconstituted phyex_set_old 
     ## Species: NA 
     ## Index type: TXI 
-    ## Identities : Zygote, Quadrant, Globular, Heart, Torpedo, Bent, Mature 
+    ## Stages : Zygote, Quadrant, Globular, Heart, Torpedo, Bent, Mature 
     ## Number of genes: 1757 
-    ## Number of identities : 7 
+    ## Number of stages : 7 
     ## Number of phylostrata: 19 
     ## Number of samples: 7 
     ## Samples per condition: 1 1 1 1 1 1 1
 
-You can further explore the properties of the `BulkPhyloExpressionSet`
-object using the `@` operator, for example:
-`example_phyex_set.remake@counts |> head()`.
-
-… and plot your transcriptome age index!
+Access slots with `@`, e.g. `example_phyex_set.remake@counts |> head()`.
+Plot the TAI profile:
 
 ``` r
+
 example_phyex_set.remake |> 
     myTAI::plot_signature()
 ```
@@ -249,16 +226,15 @@ RNAseq](phylo-expression-object_files/figure-html/unnamed-chunk-16-1.png)
 
 #### What if the dataset contains replicates?
 
-This is exactly the case for the new `example_phyex_set` dataset (not
-like `example_phyex_set_old`), which contains replicates for each
-developmental stage. The
+`example_phyex_set` (unlike `example_phyex_set_old`) contains replicates
+for each developmental stage. Pass `groups` to
 [`as_BulkPhyloExpressionSet()`](https://drostlab.github.io/myTAI/reference/as_BulkPhyloExpressionSet.md)
-function can handle this as well, as long as we use the `groups`
-parameter to specify the grouping of replicates, i.e.
+to specify which samples are replicates of the same stage:
 
 ![PhyEx replicates overview](Figures/myTAI_phyex_group.png)
 
 ``` r
+
 colnames(example_phyex_set.df)
 ```
 
@@ -270,15 +246,12 @@ Show output
     ## [19] "lt_2"      "lt_3"      "bc_1"      "bc_2"      "bc_3"      "mg_1"     
     ## [25] "mg_2"      "mg_3"
 
-As you can see, this dataset has three replicates per stage.
+This dataset has three replicates per stage.
 
-Done!
-
-Along with the `groups` parameter, you can also specify the `name`,
-`strata_labels` and other parameters to provide more descriptions for
-your `BulkPhyloExpressionSet` object. This is useful for plotting and
-visualisation purposes. Check this using `?` before the function
-(i.e. `?myTAI::as_BulkPhyloExpressionSet()`).
+`name`, `strata_labels` and other arguments add descriptive labels to
+your `BulkPhyloExpressionSet`. This is useful for plotting and
+visualisation purposes. See
+[`?myTAI::as_BulkPhyloExpressionSet`](https://drostlab.github.io/myTAI/reference/as_BulkPhyloExpressionSet.md).
 
 ### Mock single-cell dataset for ScPhyloExpressionSet
 
@@ -296,6 +269,7 @@ relevant metadata.
 overview](Figures/myTAI_scphyex_matrix.png)
 
 ``` r
+
 # Load the relevant packages
 library(dplyr)
 library(Seurat)
@@ -313,6 +287,7 @@ the rest of the columns as expression values for each cell. The
 `pbmc_raw` object is a data frame with gene expression data.
 
 ``` r
+
 head(pbmc_raw)
 ```
 
@@ -462,10 +437,12 @@ Show output
 Now, we create a Seurat object. i.e.
 
 ``` r
+
 pbmc_small <- CreateSeuratObject(counts = pbmc_raw)
 ```
 
 ``` r
+
 is(pbmc_small)
 ```
 
@@ -476,13 +453,11 @@ object using the
 [`ScPhyloExpressionSet_from_seurat()`](https://drostlab.github.io/myTAI/reference/ScPhyloExpressionSet_from_seurat.md)
 function.
 
-The next part is a bit tricky, as you need to provide the phylorank
-information in a specific format with the same gene identifiers as that
-of `pbmc_small`.
-
-We will generate **random** phyloranks for each gene as integers.
+Phylorank must be supplied per gene, with the same identifiers as
+`pbmc_small`. For illustration, we assign **random** integer phyloranks.
 
 ``` r
+
 gene_names <- pbmc_small |> rownames()
 example_phylorank_sc <- 
     setNames(sample(1:10, length(gene_names), replace = TRUE), gene_names) |>
@@ -490,6 +465,7 @@ example_phylorank_sc <-
 ```
 
 ``` r
+
 example_phyex_set_sc <- 
     myTAI::ScPhyloExpressionSet_from_seurat(
         pbmc_small,
@@ -498,10 +474,11 @@ example_phyex_set_sc <-
 
 Example of a downstream analysis
 
-Here, we will go a bit deeper and cluster the `pbmc_small` object before
-integrating this to the `myTAIv2` workflow.
+Here, we cluster the `pbmc_small` object before integrating it into the
+`myTAIv2` workflow.
 
 ``` r
+
 # example workflow to cluster the single cell data
 pbmc_small <- Seurat::NormalizeData(pbmc_small)
 pbmc_small <- Seurat::FindVariableFeatures(pbmc_small, selection.method = "vst", nfeatures = 20)
@@ -522,6 +499,7 @@ pbmc_small.cluster <- Seurat::FindClusters(pbmc_small, resolution = 0.8)
     ## Elapsed time: 0 seconds
 
 ``` r
+
 example_phyex_set_sc.cluster <- 
     myTAI::ScPhyloExpressionSet_from_seurat(
         seurat = pbmc_small.cluster,
@@ -531,22 +509,16 @@ example_phyex_set_sc.cluster <-
 Now we have the `ScPhyloExpressionSet` object,
 
 ``` r
+
 example_phyex_set_sc.cluster
 ```
 
 … which you can now plot!
 
 ``` r
+
 myTAI::plot_signature(example_phyex_set_sc.cluster)
 ```
-
-    ## Warning: Using `size` aesthetic for lines was deprecated in ggplot2 3.4.0.
-    ## ℹ Please use `linewidth` instead.
-    ## ℹ The deprecated feature was likely used in the myTAI package.
-    ##   Please report the issue at <https://github.com/drostlab/myTAI/issues>.
-    ## This warning is displayed once per session.
-    ## Call `lifecycle::last_lifecycle_warnings()` to see where this warning was
-    ## generated.
 
     ## Computing: [========================================] 100% (done)
 

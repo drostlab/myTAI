@@ -65,14 +65,3 @@ metadata column for x-axis (default: current selected identities) -
 \`secondary_identity\`: Character, name of metadata column for
 coloring/faceting - \`facet_by_secondary\`: Logical, whether to facet by
 secondary identity (default: FALSE uses colouring)
-
-## Examples
-
-``` r
-# Basic signature plot for bulk data
-p <- plot_signature(example_phyex_set)
-#> 
-Computing: [========================================] 100% (done)                         
-#> Ran Flat Line Test
-#> Significance status of signature: not significant (= no evolutionary signature in the transcriptome).
-```

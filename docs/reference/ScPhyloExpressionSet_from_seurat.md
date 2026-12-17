@@ -14,7 +14,6 @@ ScPhyloExpressionSet_from_seurat(
   layer = "counts",
   selected_idents = NULL,
   name = "Single-Cell PhyloExpressionSet",
-  seed = 42,
   ...
 )
 ```
@@ -43,10 +42,6 @@ ScPhyloExpressionSet_from_seurat(
 
   A character string naming the dataset (default: "Single-Cell Phylo
   Expression Set")
-
-- seed:
-
-  Integer seed for reproducible UMAP computation (default: 42)
 
 - ...:
 

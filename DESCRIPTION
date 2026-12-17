@@ -77,7 +77,6 @@ LinkingTo:
     Rcpp
 URL: https://drostlab.github.io/myTAI/
 BugReports: https://github.com/drostlab/myTAI/issues
-RoxygenNote: 7.3.3
 Encoding: UTF-8
 LazyData: true
 LazyDataCompression: xz
@@ -130,3 +129,4 @@ Collate:
     'tf_PS.R'
     'tf_stability.R'
     'zzz.R'
+Config/roxygen2/version: 8.1.1

@@ -9,9 +9,7 @@ vignette: >
 
 ## The motivation for transformating of RNA-seq data
 
-As noted in the vignette [`Statistical testing with myTAI`](tai-stats.html), RNA-seq data transformation (e.g. log2 transformation) can affect the results of the tests and the overall TAI (as well as TDI, TSI and analogous) profile. There has been a lively debate around this topic (see [Piasecka et al. (2013)](https://doi.org/10.1371/journal.pgen.1003476) and [Liu & Robinson-Rechavi (2018)](https://doi.org/10.1093/gbe/evy177) for more information).
-
-How can we use this to our advantage?
+As noted in the vignette [`Statistical testing with myTAI`](tai-stats.html), RNA-seq data transformation (e.g. log2 transformation) can affect the results of the tests and the overall TAI (as well as TDI, TSI and analogous) profile. The choice is debated (see [Piasecka et al. (2013)](https://doi.org/10.1371/journal.pgen.1003476) and [Liu & Robinson-Rechavi (2018)](https://doi.org/10.1093/gbe/evy177)).
 
 The `myTAI` package provides a flexible framework to apply different transformations to the expression data in a `PhyloExpressionSet` object. This allows you to evaluate the `robustness` of the results, i.e. whether the observed patterns are driven primarily by variation in highly expressed genes (e.g. `raw TPM` or counts), by variation in lowly expressed genes (e.g. under `log2` or vst transformation), or somewhere in between (e.g. `sqrt` transformation).
 
@@ -36,15 +34,15 @@ myTAI::plot_signature(example_phyex_set)
 myTAI::plot_signature(example_phyex_set |> myTAI::tf(FUN = function(x) apply(x, 2, base::rank)))
 ```
 
-Indeed, `myTAIv2` is fitted with a single plotting function (`myTAI::plot_signature_transformed()`) to evaluate the robustness of the patterns against multiple transformations, i.e.
+`myTAI::plot_signature_transformed()` compares many transformations in one plot:
 
 ```{r message = FALSE, fig.height=5, fig.width=8, fig.alt="plot_signature_transformed function output transform all", dev.args = list(bg = 'transparent'), fig.align='center'}
 myTAI::plot_signature_transformed(example_phyex_set)
 ```
 
-See how different some of the transformations are! In general, though, the earlier stages are younger compared to the mid-stage. Across most transformations, the late-stage is younger compared to the mid-stage. This is consistent with the `molecular hourglass` model.
+The transformations differ visibly, but most keep early and late stages younger than the mid-stage, consistent with the `molecular hourglass` model.
 
-In addition, the p-values for various tests (default = flat line test) can be assessed through the `myTAI::tf_stability()` function. The test can be changed with the `conservation_test` argument, e.g. `conservation_test = stat_flatline_test`, `conservation_test = stat_flatline_test` and so on.
+In addition, the p-values for various tests (default = flat line test) can be assessed through the `myTAI::tf_stability()` function. The test can be changed with the `conservation_test` argument, e.g. `conservation_test = stat_flatline_test`, and so on.
 
 ```{r message = FALSE, warning = FALSE, results = FALSE}
 tf_stability_res <- myTAI::tf_stability(example_phyex_set)
@@ -54,9 +52,9 @@ tf_stability_res <- myTAI::tf_stability(example_phyex_set)
 tf_stability_res
 ```
 
-Here, we can see that the p-values for the flat line test are all below 0.05 for all transformations. This is reassuring as to the stability of the TAI profile across transformations.
+The p-values for the flat line test are all below 0.05 for all transformations. This is reassuring as to the stability of the TAI profile across transformations.
 
-Indeed, within the `myTAI::plot_signature_transformed()` function, we can also set the `conservation_test` parameter (e.g. `conservation_test = stat_flatline_test`) alongside the display for the p-values (`show_p_val = TRUE`), to get an all-in-one plot!
+Indeed, within the `myTAI::plot_signature_transformed()` function, we can also set the `conservation_test` parameter (e.g. `conservation_test = stat_flatline_test`) alongside the display for the p-values (`show_p_val = TRUE`), to get an all-in-one plot.
 
 :::{.tip}
 If you are curious about the exact nature of the transformations used by `myTAI::plot_signature_transformed()` and `myTAI::tf_stability()` you can check the list of functions that were applied via `print(myTAI::COUNT_TRANSFORMS)`. Note that DESeq2-based transforms ('vst', 'rlog') are only available if DESeq2 is installed.
@@ -94,7 +92,7 @@ From this, we can see that the most of the 'bulge' on the Bent Cotyledon stage i
 
 We could also filter genes based on other categories using:   
 `myTAI::genes_top_variance()` →  get high variance genes. 
-`myTAI::genes_top_mean()` and `myTAI::genes_top_expr()` → get highly expressed genes, like in in `myTAI::plot_signature_gene_quantiles()`    
+`myTAI::genes_top_mean()` and `myTAI::genes_top_expr()` → get highly expressed genes, like in  `myTAI::plot_signature_gene_quantiles()`    
 `myTAI::genes_lowly_expressed()` → get lowly expressed genes
 
 <details> <summary>See filtering workflow</summary>
@@ -148,9 +146,7 @@ Another aspect of the `myTAI` package is the ability to transform gene age infor
 
 ## Conclusion
 
-The choice of RNA-seq data transformation (including no transformation) is an important and often overlooked aspect of gene expression data analysis. These choices may affect the results of the TAI (and related indices) profiles, as well as the [statistical tests](tai-stats.html) and the interpretation of the data.
-
-`myTAIv2` provides a powerful framework to apply various RNA-seq data transformations to `BulkPhyloExpressionSet` and `ScPhyloExpressionSet` objects. With this, we can use the transformed patterns to our advantage, namely, to evaluate the overall robustness of our patterns. We also explored the stability of the TAI profile after progressively removing the top expressed genes. Taken together, these analyses allow us to better understand the expression levels of genes that drive the TAI profile.
+Transformation choices can change TAI (and related index) profiles, as well as the [statistical tests](tai-stats.html) and their interpretation.
 
 :::{.important}
 While we can perturb the TAI patterns *in silico*, nothing beats repeating experiments in the lab, with multiple biological replicates and gold-standard protocols for RNA-seq data generation and processing.

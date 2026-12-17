@@ -13,8 +13,8 @@ So far, most of the vignettes have focused on workflows and discussions centred 
 
 In the sections below, we describe the workflow for the transcriptome divergence index (TDI) and transcriptome specificity index (TSI). These and other index-based methods use the same framework as TAI, aside from the method to give a factor or numeric value to each gene (e.g. gene age for TAI).
 
-:::{.note}
-The good news is that `myTAIv2` is rather flexible; both `BulkPhyloExpressionSet` and `ScPhyloExpressionSet` objects can accommodate other indices, along with most of the `myTAIv2` functions.
+:::{.tip}
+Both `BulkPhyloExpressionSet` and `ScPhyloExpressionSet` objects can accommodate other indices, along with most of the `myTAIv2` functions.
 
 Users can simply follow the workflow outlined in [statistical tests](tai-stats.html), [transformations](tai-transform.html) along with most of the [plotting functionalities](tai-gallery.html), using non-TAI data.
 :::
@@ -24,11 +24,11 @@ Users can simply follow the workflow outlined in [statistical tests](tai-stats.h
 
 The `TDI` ([Quint et al., 2012](https://www.nature.com/articles/nature11394)) uses deciled dNdS values for each gene and summarises this information across all genes at a given stage (analogous to TAI) to quantify the overall transcriptome 'divergence'.
 
-:::{.note}
+:::{.tip}
 For the vast majority of genes, the dNdS values are below 1 (i.e. purifying selection). Therefore, while TDI is called transcriptome *divergence* index, TDI can be thought to capture the degree of purifying selection ([Lotharukpong et al. 2024](https://www.nature.com/articles/s41586-024-08059-8)). 
 :::
 
-R packages such as [`orthologr`](https://github.com/drostlab/orthologr) can facilitate dNdS estimation and [divergence-stratigraphy](https://drostlab.github.io/orthologr/articles/divergence_stratigraphy.html) computation used in the TDI approach.
+R packages such as [`orthologr`](https://github.com/drostlab/orthologr) supports dNdS estimation and [divergence-stratigraphy](https://drostlab.github.io/orthologr/articles/divergence_stratigraphy.html) computation used in the TDI approach.
 
 <details> <summary>Example TDI workflow using mock data</summary>
 
@@ -38,7 +38,7 @@ $$
 {TDI}_s = \frac{\sum_{i=1}^{n} {ds}_i \cdot e_{is}}{\sum_{i=1}^{n} e_{is}}
 $$
 
-where \( e_{is} \) is the expression level of gene \( i \) at a given sample \( s \) (e.g. a biological replicate for a developmental stage), and \( {ds}_i \) is the evolutionary age of gene \( i \).  
+where \( e_{is} \) is the expression level of gene \( i \) at a given sample \( s \) (e.g. a biological replicate for a developmental stage), and \( {ds}_i \) is the divergence stratum of gene \( i \).  
 
 Like TAI, for developmental time-course data, \( {TDI}_s \) can be grouped for each stage (if replicate data exists) and compared across developmental stages to obtain the overall TDI profile.  
 For pairwise comparisons (see [📈](tai-stats.html)), \( {TDI}_s \) can be grouped as one of the conditions to be compared.  
@@ -51,7 +51,7 @@ library(myTAI)
 data("example_phyex_set_old")
 ```
 
-Now we create the mock dataset, where we assign a value between 1 and 10 for all genes. This is the same distribution of values as the `divergence strata`.
+We assign each gene a random value between 1 and 10, mimicking the distribution of `divergence strata`.
 
 ```{r message = FALSE}
 # this is a mock divergence strata dataset
@@ -67,7 +67,7 @@ example_expression <-
     tibble::rownames_to_column(var = "GeneID")
 ```
 
-Now we construct the input data.frame for `as_BulkPhyloExpressionSet()`
+Build the input `data.frame` for `as_BulkPhyloExpressionSet()`:
 
 ```{r message = FALSE}
 example_phyex_set_tdi.df <-
@@ -77,7 +77,7 @@ example_phyex_set_tdi.df <-
     dplyr::left_join(example_expression, by = "GeneID")
 ```
 
-Create the `BulkPhyloExpressionSet`.
+Create the `BulkPhyloExpressionSet`:
 
 ```{r message = FALSE}
 example_phyex_set_tdi <- 
@@ -87,15 +87,13 @@ example_phyex_set_tdi <-
         index_type = "TDI")
 ```
 
-plot away!
+Plot the TDI profile:
 
 ```{r message = FALSE, fig.height=4, fig.width=6, fig.alt="plot signature function output for mock TDI data", dev.args = list(bg = 'transparent'), fig.align='center'}
 myTAI::plot_signature(example_phyex_set_tdi)
 ```
 
-Looks interesting right?
-
-... although as you can expect from the `myTAI::stat_flatline_test()`, because we assigned random values, the overall pattern doesn't deviate from a flat line.
+Because the values are random, the profile does not deviate from a flat line (`myTAI::stat_flatline_test()`).
 
 ```{r message = FALSE, warning = FALSE, results = FALSE, fig.height=3, fig.width=5, fig.alt="stat_flatline_test function output", dev.args = list(bg = 'transparent'), fig.align='center'}
 myTAI::stat_flatline_test(example_phyex_set_tdi)
@@ -103,7 +101,7 @@ myTAI::stat_flatline_test(example_phyex_set_tdi)
 
 </details>
 
-:::{.note}
+:::{.tip}
 The dNdS values are not without issues. For example, it is important to choose an appropriate evolutionary distance to pairwise align and compare nucleotide sequences. Too close results in no meaningful substitution and too distant results in saturation. To overcome this, similar measures to the dNdS can be computed from MSAs.
 :::
 
@@ -117,7 +115,7 @@ $$
 {TSI}_s = \frac{\sum_{i=1}^{n} {ts}_i \cdot e_{is}}{\sum_{i=1}^{n} e_{is}}
 $$
 
-where \( e_{is} \) is the expression level of gene \( i \) at a given sample \( s \) (e.g. a biological replicate for a developmental stage), and \( {ts}_i \) is the evolutionary age of gene \( i \).  
+where \( e_{is} \) is the expression level of gene \( i \) at a given sample \( s \) (e.g. a biological replicate for a developmental stage), and \( {ts}_i \) is the expression specificity score of gene \( i \).  
 
 Like TAI, for developmental time-course data, \( {TSI}_s \) can be grouped for each stage (if replicate data exists) and compared across developmental stages to obtain the overall TSI profile.  
 For pairwise comparisons (see [📈](tai-stats.html)), \( {TSI}_s \) can be grouped as one of the conditions to be compared.  
@@ -126,7 +124,7 @@ For single cell data, (see [📊](phylo-expression-object.html)), \( {TSI}_s \) 
 Thus, TSI represents the expression-weighted mean gene expression specificity.
 
 :::{.tip}
-You can re-use the same workflow as for TDI that we have shown above. The only differences are that (1) you need to give each gene the expression specificity score and not divergence strata, and (2) you will be using real data not the mock dataset!
+You can re-use the same workflow as for TDI that we have shown above. The only differences are that you need to give each gene the expression specificity score and not divergence strata.
 :::
 
 For TSI, accurate inference of expression specificity is key.
@@ -138,18 +136,16 @@ According to [Kryuchkova-Mostacci & Robinson-Rechavi, 2017](https://doi.org/10.1
 Thus, we recommend the *tau* (or \tau) score as introduced by [Yanai et al. 2005](https://doi.org/10.1093/bioinformatics/bti042) as a measure of expression specificity, though other measures exist (e.g. those based on information entropy). You can also decile the *tau* values (similar to deciled dNdS for divergence-strata) to enable analogous comparisons to TAI.
 
 :::{.important}
-Regardless of the measures chosen for expression specificity/breadth, the estimates improve with data quality (i.e. number of RNA-seq samples) and quantity (i.e. diversity of the sampling such as multiple tissues and stages, and low or no technical noise).
+Regardless of the measures chosen for expression specificity/breadth, the estimates improve with more data.
 :::
 
 ## Transcriptome {insert your idea} index
 
 Using two examples (TDI and TSI), we went through different (non-TAI) evolutionary and expression indices that can be used for evolutionary transcriptomics studies. As long as the computation follows the form \( {TxI}_s = \frac{\sum_{i=1}^{n} {x}_i \cdot e_{is}}{\sum_{i=1}^{n} e_{is}} \), where \( x \) is a value (factor or numeric) assigned to each gene, you can even invent new 'indices'.
 
-Looking forward to seeing what can be done!
-
 ## Summary
 
-You might wonder - why so many transcriptome indices? TAI, TDI, TSI, TPI and other such indices provide **complementary** views on the transcriptome evolution patterns. For more details on their biological interpretation, please check these studies for [`TAI`](https://www.nature.com/articles/nature09632), [`TDI`](https://www.nature.com/articles/nature11394), [`TSI`](https://www.nature.com/articles/s41586-024-08059-8), [`TPI`](https://doi.org/10.1093/molbev/msw044), etc.
+Different indices capture **complementary** aspects of transcriptome evolution. For their biological interpretation, see [`TAI`](https://www.nature.com/articles/nature09632), [`TDI`](https://www.nature.com/articles/nature11394), [`TSI`](https://www.nature.com/articles/s41586-024-08059-8), [`TPI`](https://doi.org/10.1093/molbev/msw044), etc.
 
 :::{.tip}
 If you are using different indices, it is important to check that the gene-level values assigned (e.g. age, divergence-stratum) are not strongly correlated. High correlation means that the resulting indices do **not provide complementary** information (i.e. not reflect different biological aspects).

@@ -12,10 +12,10 @@
 <link rel="icon" sizes="any" href="../favicon.ico">
 <link rel="manifest" href="../site.webmanifest">
 <script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<link href="../deps/bootstrap-5.3.1/bootstrap.min.css" rel="stylesheet">
-<script src="../deps/bootstrap-5.3.1/bootstrap.bundle.min.js"></script><link href="../deps/Fira_Mono-0.4.10/font.css" rel="stylesheet">
-<link href="../deps/Fira_Code-0.4.10/font.css" rel="stylesheet">
-<link href="../deps/Fira_Sans-0.4.10/font.css" rel="stylesheet">
+<link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
+<script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/Fira_Mono-0.5.0/font.css" rel="stylesheet">
+<link href="../deps/Fira_Code-0.5.0/font.css" rel="stylesheet">
+<link href="../deps/Fira_Sans-0.5.0/font.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><link href="../extra.css" rel="stylesheet">
@@ -29,7 +29,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">myTAI</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.3.5</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.3.8</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -175,32 +175,38 @@ taxonomy function.</p>
 <span></span>
 <span>        <span class="va">tax_hierarchy</span> <span class="op">&lt;-</span> <span class="kw"><a href="https://rdrr.io/r/base/conditions.html" class="external-link">tryCatch</a></span><span class="op">(</span><span class="op">{</span></span>
 <span>                <span class="kw">if</span> <span class="op">(</span><span class="va">db</span> <span class="op">==</span> <span class="st">"ncbi"</span><span class="op">)</span></span>
-<span>                        <span class="fu"><a href="https://rdrr.io/r/base/as.data.frame.html" class="external-link">as.data.frame</a></span><span class="op">(</span><span class="fu">taxize</span><span class="fu">::</span><span class="fu"><a href="https://docs.ropensci.org/taxize/reference/classification.html" class="external-link">classification</a></span><span class="op">(</span><span class="fu">taxize</span><span class="fu">::</span><span class="fu"><a href="https://docs.ropensci.org/taxize/reference/get_uid.html" class="external-link">get_uid</a></span><span class="op">(</span><span class="va">organism</span><span class="op">)</span>, db <span class="op">=</span> <span class="st">"ncbi"</span><span class="op">)</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span><span class="op">)</span></span>
+<span>                        <span class="fu"><a href="https://rdrr.io/r/base/as.data.frame.html" class="external-link">as.data.frame</a></span><span class="op">(</span><span class="fu">taxize</span><span class="fu">::</span><span class="fu">classification</span><span class="op">(</span><span class="fu">taxize</span><span class="fu">::</span><span class="fu">get_uid</span><span class="op">(</span><span class="va">organism</span><span class="op">)</span>, db <span class="op">=</span> <span class="st">"ncbi"</span><span class="op">)</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span><span class="op">)</span></span>
 <span>                <span class="kw">else</span> <span class="kw">if</span> <span class="op">(</span><span class="va">db</span> <span class="op">==</span> <span class="st">"itis"</span><span class="op">)</span>    </span>
-<span>                        <span class="fu"><a href="https://rdrr.io/r/base/as.data.frame.html" class="external-link">as.data.frame</a></span><span class="op">(</span><span class="fu">taxize</span><span class="fu">::</span><span class="fu"><a href="https://docs.ropensci.org/taxize/reference/classification.html" class="external-link">classification</a></span><span class="op">(</span><span class="fu">taxize</span><span class="fu">::</span><span class="fu"><a href="https://docs.ropensci.org/taxize/reference/get_tsn.html" class="external-link">get_tsn</a></span><span class="op">(</span><span class="va">organism</span><span class="op">)</span>, db <span class="op">=</span> <span class="st">"itis"</span><span class="op">)</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span><span class="op">)</span></span>
+<span>                        <span class="fu"><a href="https://rdrr.io/r/base/as.data.frame.html" class="external-link">as.data.frame</a></span><span class="op">(</span><span class="fu">taxize</span><span class="fu">::</span><span class="fu">classification</span><span class="op">(</span><span class="fu">taxize</span><span class="fu">::</span><span class="fu">get_tsn</span><span class="op">(</span><span class="va">organism</span><span class="op">)</span>, db <span class="op">=</span> <span class="st">"itis"</span><span class="op">)</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span><span class="op">)</span></span>
 <span>        <span class="op">}</span>, error <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="va">e</span><span class="op">)</span> <span class="op">{</span></span>
-<span>                <span class="kw"><a href="https://rdrr.io/r/base/warning.html" class="external-link">warning</a></span><span class="op">(</span><span class="st">"Could not retrieve taxonomy information from "</span>, <span class="va">db</span>, <span class="st">". Check internet connection or try again later."</span>, call. <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
+<span>                <span class="fu"><a href="https://rdrr.io/r/base/message.html" class="external-link">message</a></span><span class="op">(</span><span class="st">"Could not retrieve taxonomy information from "</span>, <span class="va">db</span>, <span class="st">". Check internet connection or try again later."</span><span class="op">)</span></span>
 <span>                <span class="kw"><a href="https://rdrr.io/r/base/function.html" class="external-link">return</a></span><span class="op">(</span><span class="cn">NULL</span><span class="op">)</span></span>
 <span>        <span class="op">}</span><span class="op">)</span></span>
-<span>        </span>
+<span></span>
 <span>        <span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/NULL.html" class="external-link">is.null</a></span><span class="op">(</span><span class="va">tax_hierarchy</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
 <span>                <span class="kw"><a href="https://rdrr.io/r/base/function.html" class="external-link">return</a></span><span class="op">(</span><span class="cn">NULL</span><span class="op">)</span></span>
 <span>        <span class="op">}</span></span>
-<span>        </span>
+<span></span>
 <span>        <span class="kw">if</span><span class="op">(</span><span class="va">output</span> <span class="op">==</span> <span class="st">"classification"</span><span class="op">)</span><span class="op">{</span></span>
-<span>                </span>
+<span></span>
 <span>                <span class="kw"><a href="https://rdrr.io/r/base/function.html" class="external-link">return</a></span><span class="op">(</span><span class="va">tax_hierarchy</span><span class="op">)</span></span>
 <span>        <span class="op">}</span></span>
-<span>        </span>
+<span></span>
 <span>        <span class="kw">if</span><span class="op">(</span><span class="va">output</span> <span class="op">==</span> <span class="st">"taxid"</span><span class="op">)</span><span class="op">{</span></span>
-<span>                </span>
+<span></span>
 <span>                        <span class="kw"><a href="https://rdrr.io/r/base/function.html" class="external-link">return</a></span><span class="op">(</span><span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span><span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">tax_hierarchy</span>, <span class="va">name</span> <span class="op">==</span> <span class="va">organism</span><span class="op">)</span>,<span class="va">id</span><span class="op">)</span><span class="op">)</span></span>
 <span>        <span class="op">}</span></span>
-<span>        </span>
+<span></span>
 <span>        <span class="kw">if</span><span class="op">(</span><span class="va">output</span> <span class="op">==</span> <span class="st">"children"</span><span class="op">)</span><span class="op">{</span></span>
-<span>                </span>
-<span>                <span class="kw"><a href="https://rdrr.io/r/base/function.html" class="external-link">return</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/as.data.frame.html" class="external-link">as.data.frame</a></span><span class="op">(</span><span class="fu">taxize</span><span class="fu">::</span><span class="fu"><a href="https://docs.ropensci.org/taxize/reference/children.html" class="external-link">children</a></span><span class="op">(</span><span class="va">organism</span>, db <span class="op">=</span> <span class="va">db</span><span class="op">)</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span><span class="op">)</span><span class="op">)</span></span>
-<span>        <span class="op">}</span> </span>
+<span></span>
+<span>                <span class="va">result</span> <span class="op">&lt;-</span> <span class="kw"><a href="https://rdrr.io/r/base/conditions.html" class="external-link">tryCatch</a></span><span class="op">(</span><span class="op">{</span></span>
+<span>                        <span class="fu"><a href="https://rdrr.io/r/base/as.data.frame.html" class="external-link">as.data.frame</a></span><span class="op">(</span><span class="fu">taxize</span><span class="fu">::</span><span class="fu">children</span><span class="op">(</span><span class="va">organism</span>, db <span class="op">=</span> <span class="va">db</span><span class="op">)</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span><span class="op">)</span></span>
+<span>                <span class="op">}</span>, error <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="va">e</span><span class="op">)</span> <span class="op">{</span></span>
+<span>                        <span class="fu"><a href="https://rdrr.io/r/base/message.html" class="external-link">message</a></span><span class="op">(</span><span class="st">"Could not retrieve children taxa from "</span>, <span class="va">db</span>, <span class="st">". Check internet connection or try again later."</span><span class="op">)</span></span>
+<span>                        <span class="kw"><a href="https://rdrr.io/r/base/function.html" class="external-link">return</a></span><span class="op">(</span><span class="cn">NULL</span><span class="op">)</span></span>
+<span>                <span class="op">}</span><span class="op">)</span></span>
+<span>                <span class="kw"><a href="https://rdrr.io/r/base/function.html" class="external-link">return</a></span><span class="op">(</span><span class="va">result</span><span class="op">)</span></span>
+<span>        <span class="op">}</span></span>
 <span><span class="op">}</span></span></code></pre></div>
 </details><p>The <code>taxonomy()</code> function can be used to classify genomes
 according to phylogenetic classification into Phylostrata
@@ -211,7 +217,7 @@ Account and set up an <a href="https://ncbiinsights.ncbi.nlm.nih.gov/2017/11/02/
 API KEY</a>.</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># install.packages(c("taxize", "usethis"))</span></span>
-<span><span class="fu">taxize</span><span class="fu">::</span><span class="fu"><a href="https://docs.ropensci.org/taxize/reference/key_helpers.html" class="external-link">use_entrez</a></span><span class="op">(</span><span class="op">)</span></span>
+<span><span class="fu">taxize</span><span class="fu">::</span><span class="fu">use_entrez</span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="co"># Create your key from your (brand-new) account's. </span></span>
 <span><span class="co"># After generating your key set it as ENTREZ_KEY in .Renviron.</span></span>
 <span><span class="co"># ENTREZ_KEY='youractualkeynotthisstring'</span></span>
@@ -233,36 +239,7 @@ information.</p>
 <span>          output   <span class="op">=</span> <span class="st">"classification"</span> <span class="op">)</span></span></code></pre></div>
 <details><summary>
 Show output
-</summary><pre><code><span><span class="co">## <span style="color: #0000BB;">══</span>  1 queries  <span style="color: #0000BB;">═══════════════</span></span></span></code></pre>
-<pre><code><span><span class="co">## <span style="color: #00BB00;">✔  Found: </span> Arabidopsis+thaliana</span></span>
-<span><span class="co">## <span style="color: #B2B2B2;">══</span>  Results  <span style="color: #B2B2B2;">═════════════════</span></span></span>
-<span><span class="co">## </span></span>
-<span><span class="co">## • Total: <span style="color: #00BB00;">1</span> </span></span>
-<span><span class="co">## • Found: <span style="color: #00BB00;">1</span> </span></span>
-<span><span class="co">## • Not Found: <span style="color: #00BB00;">0</span></span></span></code></pre>
-<pre><code><span><span class="co">##                    name          rank      id</span></span>
-<span><span class="co">## 1    cellular organisms cellular root  131567</span></span>
-<span><span class="co">## 2             Eukaryota        domain    2759</span></span>
-<span><span class="co">## 3         Viridiplantae       kingdom   33090</span></span>
-<span><span class="co">## 4          Streptophyta        phylum   35493</span></span>
-<span><span class="co">## 5        Streptophytina     subphylum  131221</span></span>
-<span><span class="co">## 6           Embryophyta         clade    3193</span></span>
-<span><span class="co">## 7          Tracheophyta         clade   58023</span></span>
-<span><span class="co">## 8         Euphyllophyta         clade   78536</span></span>
-<span><span class="co">## 9         Spermatophyta         clade   58024</span></span>
-<span><span class="co">## 10        Magnoliopsida         class    3398</span></span>
-<span><span class="co">## 11      Mesangiospermae         clade 1437183</span></span>
-<span><span class="co">## 12       eudicotyledons         clade   71240</span></span>
-<span><span class="co">## 13           Gunneridae         clade   91827</span></span>
-<span><span class="co">## 14         Pentapetalae         clade 1437201</span></span>
-<span><span class="co">## 15               rosids         clade   71275</span></span>
-<span><span class="co">## 16              malvids         clade   91836</span></span>
-<span><span class="co">## 17          Brassicales         order    3699</span></span>
-<span><span class="co">## 18         Brassicaceae        family    3700</span></span>
-<span><span class="co">## 19           Camelineae         tribe  980083</span></span>
-<span><span class="co">## 20          Arabidopsis         genus    3701</span></span>
-<span><span class="co">## 21 Arabidopsis thaliana       species    3702</span></span></code></pre>
-</details><p>The <code>organism</code> argument takes the scientific name of a
+</summary></details><p>The <code>organism</code> argument takes the scientific name of a
 query organism, the <code>db</code> argument specifies that database
 from which the corresponding taxonomic information shall be retrieved,
 e.g. <code>ncbi</code> (NCBI Taxonomy) and <code>itis</code> (Integrated
@@ -279,7 +256,7 @@ taxonomic rank, and the third column the NCBI Taxonomy id for
 corresponding taxa.</p>
 <p>Analogous <code>classification</code> information can be obtained
 from different databases.</p>
-<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># retrieving the taxonomic hierarchy of "Arabidopsis thaliana"</span></span>
 <span><span class="co"># from the Integrated Taxonomic Information System</span></span>
 <span><span class="fu">taxonomy</span><span class="op">(</span> organism <span class="op">=</span> <span class="st">"Arabidopsis thaliana"</span>, </span>
@@ -287,63 +264,25 @@ from different databases.</p>
 <span>          output   <span class="op">=</span> <span class="st">"classification"</span> <span class="op">)</span></span></code></pre></div>
 <details><summary>
 Show output
-</summary><pre><code><span><span class="co">## <span style="color: #0000BB;">══</span>  1 queries  <span style="color: #0000BB;">═══════════════</span></span></span></code></pre>
-<pre><code><span><span class="co">## <span style="color: #00BB00;">✔  Found: </span> Arabidopsis thaliana</span></span>
-<span><span class="co">## <span style="color: #B2B2B2;">══</span>  Results  <span style="color: #B2B2B2;">═════════════════</span></span></span>
-<span><span class="co">## </span></span>
-<span><span class="co">## • Total: <span style="color: #00BB00;">1</span> </span></span>
-<span><span class="co">## • Found: <span style="color: #00BB00;">1</span> </span></span>
-<span><span class="co">## • Not Found: <span style="color: #00BB00;">0</span></span></span></code></pre>
-<pre><code><span><span class="co">##                    name          rank     id</span></span>
-<span><span class="co">## 1               Plantae       kingdom 202422</span></span>
-<span><span class="co">## 2         Viridiplantae    subkingdom 954898</span></span>
-<span><span class="co">## 3          Streptophyta  infrakingdom 846494</span></span>
-<span><span class="co">## 4           Embryophyta superdivision 954900</span></span>
-<span><span class="co">## 5          Tracheophyta      division 846496</span></span>
-<span><span class="co">## 6       Spermatophytina   subdivision 846504</span></span>
-<span><span class="co">## 7         Magnoliopsida         class  18063</span></span>
-<span><span class="co">## 8               Rosanae    superorder 846548</span></span>
-<span><span class="co">## 9           Brassicales         order 822943</span></span>
-<span><span class="co">## 10         Brassicaceae        family  22669</span></span>
-<span><span class="co">## 11          Arabidopsis         genus  23040</span></span>
-<span><span class="co">## 12 Arabidopsis thaliana       species  23041</span></span></code></pre>
-<p>The <code>output</code> argument allows you to directly access
+</summary><p>The <code>output</code> argument allows you to directly access
 taxonomy ids for a query organism or species.</p>
 </details></details><details><summary><strong>retrieve taxonomy ID from <code>ncbi</code></strong>
-</summary><div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
+</summary><div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># retrieving the taxonomy id of the query organism from NCBI Taxonomy</span></span>
 <span><span class="fu">taxonomy</span><span class="op">(</span> organism <span class="op">=</span> <span class="st">"Arabidopsis thaliana"</span>, </span>
 <span>          db       <span class="op">=</span> <span class="st">"ncbi"</span>, </span>
 <span>          output   <span class="op">=</span> <span class="st">"taxid"</span> <span class="op">)</span></span></code></pre></div>
 <details><summary>
 Show output
-</summary><pre><code><span><span class="co">## <span style="color: #0000BB;">══</span>  1 queries  <span style="color: #0000BB;">═══════════════</span></span></span></code></pre>
-<pre><code><span><span class="co">## <span style="color: #00BB00;">✔  Found: </span> Arabidopsis+thaliana</span></span>
-<span><span class="co">## <span style="color: #B2B2B2;">══</span>  Results  <span style="color: #B2B2B2;">═════════════════</span></span></span>
-<span><span class="co">## </span></span>
-<span><span class="co">## • Total: <span style="color: #00BB00;">1</span> </span></span>
-<span><span class="co">## • Found: <span style="color: #00BB00;">1</span> </span></span>
-<span><span class="co">## • Not Found: <span style="color: #00BB00;">0</span></span></span></code></pre>
-<pre><code><span><span class="co">##     id</span></span>
-<span><span class="co">## 1 3702</span></span></code></pre>
-</details></details><details><summary><strong>retrieve taxonomy ID from <code>itis</code></strong>
-</summary><div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
+</summary></details></details><details><summary><strong>retrieve taxonomy ID from <code>itis</code></strong>
+</summary><div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># retrieving the taxonomy id of the query organism from Integrated Taxonomic Information Service</span></span>
 <span><span class="fu">taxonomy</span><span class="op">(</span> organism <span class="op">=</span> <span class="st">"Arabidopsis"</span>, </span>
 <span>          db       <span class="op">=</span> <span class="st">"itis"</span>, </span>
 <span>          output   <span class="op">=</span> <span class="st">"taxid"</span> <span class="op">)</span></span></code></pre></div>
 <details><summary>
 Show output
-</summary><pre><code><span><span class="co">## <span style="color: #0000BB;">══</span>  1 queries  <span style="color: #0000BB;">═══════════════</span></span></span></code></pre>
-<pre><code><span><span class="co">## <span style="color: #00BB00;">✔  Found: </span> Arabidopsis</span></span>
-<span><span class="co">## <span style="color: #B2B2B2;">══</span>  Results  <span style="color: #B2B2B2;">═════════════════</span></span></span>
-<span><span class="co">## </span></span>
-<span><span class="co">## • Total: <span style="color: #00BB00;">1</span> </span></span>
-<span><span class="co">## • Found: <span style="color: #00BB00;">1</span> </span></span>
-<span><span class="co">## • Not Found: <span style="color: #00BB00;">0</span></span></span></code></pre>
-<pre><code><span><span class="co">##      id</span></span>
-<span><span class="co">## 1 23040</span></span></code></pre>
-</details></details><p>So far, the following data bases can be accesses to retrieve
+</summary></details></details><p>So far, the following data bases can be accesses to retrieve
 taxonomic information:</p>
 <ul>
 <li>
@@ -372,117 +311,22 @@ query organism. This feature is useful to determine species
 relationships for quantifying recent evolutionary conservation with
 Divergence Stratigraphy.</p>
 <details><summary><strong>retrieve children nodes from <code>ncbi</code></strong>
-</summary><div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
+</summary><div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># retrieve children taxa of the query organism stored in the correspondning database</span></span>
 <span><span class="fu">taxonomy</span><span class="op">(</span> organism <span class="op">=</span> <span class="st">"Arabidopsis"</span>, </span>
 <span>          db       <span class="op">=</span> <span class="st">"ncbi"</span>, </span>
 <span>          output   <span class="op">=</span> <span class="st">"children"</span> <span class="op">)</span></span></code></pre></div>
 <details><summary>
 Show output
-</summary><pre><code><span><span class="co">## <span style="color: #0000BB;">══</span>  1 queries  <span style="color: #0000BB;">═══════════════</span></span></span></code></pre>
-<pre><code><span><span class="co">## <span style="color: #00BB00;">✔  Found: </span> Arabidopsis</span></span>
-<span><span class="co">## <span style="color: #B2B2B2;">══</span>  Results  <span style="color: #B2B2B2;">═════════════════</span></span></span>
-<span><span class="co">## </span></span>
-<span><span class="co">## • Total: <span style="color: #00BB00;">1</span> </span></span>
-<span><span class="co">## • Found: <span style="color: #00BB00;">1</span> </span></span>
-<span><span class="co">## • Not Found: <span style="color: #00BB00;">0</span></span></span></code></pre>
-<pre><code><span><span class="co">##    childtaxa_id</span></span>
-<span><span class="co">## 1       2608267</span></span>
-<span><span class="co">## 2       2486701</span></span>
-<span><span class="co">## 3       1837063</span></span>
-<span><span class="co">## 4       1547872</span></span>
-<span><span class="co">## 5       1328956</span></span>
-<span><span class="co">## 6       1240361</span></span>
-<span><span class="co">## 7        869751</span></span>
-<span><span class="co">## 8        869750</span></span>
-<span><span class="co">## 9        864766</span></span>
-<span><span class="co">## 10       412662</span></span>
-<span><span class="co">## 11       378006</span></span>
-<span><span class="co">## 12       347883</span></span>
-<span><span class="co">## 13       302551</span></span>
-<span><span class="co">## 14        97980</span></span>
-<span><span class="co">## 15        97979</span></span>
-<span><span class="co">## 16        81970</span></span>
-<span><span class="co">## 17        59690</span></span>
-<span><span class="co">## 18        59689</span></span>
-<span><span class="co">## 19        45251</span></span>
-<span><span class="co">## 20        45249</span></span>
-<span><span class="co">## 21        38785</span></span>
-<span><span class="co">## 22         3702</span></span>
-<span><span class="co">##                                                        childtaxa_name</span></span>
-<span><span class="co">## 1                            Arabidopsis arenosa x Arabidopsis lyrata</span></span>
-<span><span class="co">## 2                            Arabidopsis lyrata x Arabidopsis halleri</span></span>
-<span><span class="co">## 3                          Arabidopsis thaliana x Arabidopsis halleri</span></span>
-<span><span class="co">## 4                                               Arabidopsis umezawana</span></span>
-<span><span class="co">## 5  (Arabidopsis thaliana x Arabidopsis arenosa) x Arabidopsis suecica</span></span>
-<span><span class="co">## 6                          Arabidopsis thaliana x Arabidopsis arenosa</span></span>
-<span><span class="co">## 7         Arabidopsis thaliana x Arabidopsis halleri subsp. gemmifera</span></span>
-<span><span class="co">## 8                           Arabidopsis thaliana x Arabidopsis lyrata</span></span>
-<span><span class="co">## 9                                         Arabidopsis septentrionalis</span></span>
-<span><span class="co">## 10                                            Arabidopsis pedemontana</span></span>
-<span><span class="co">## 11                         Arabidopsis arenosa x Arabidopsis thaliana</span></span>
-<span><span class="co">## 12                                              Arabidopsis arenicola</span></span>
-<span><span class="co">## 13                                              Arabidopsis petrogena</span></span>
-<span><span class="co">## 14                                               Arabidopsis croatica</span></span>
-<span><span class="co">## 15                                            Arabidopsis cebennensis</span></span>
-<span><span class="co">## 16                                                Arabidopsis halleri</span></span>
-<span><span class="co">## 17                                             Arabidopsis kamchatica</span></span>
-<span><span class="co">## 18                                                 Arabidopsis lyrata</span></span>
-<span><span class="co">## 19                                               Arabidopsis neglecta</span></span>
-<span><span class="co">## 20                                                Arabidopsis suecica</span></span>
-<span><span class="co">## 21                                                Arabidopsis arenosa</span></span>
-<span><span class="co">## 22                                               Arabidopsis thaliana</span></span>
-<span><span class="co">##    childtaxa_rank</span></span>
-<span><span class="co">## 1         species</span></span>
-<span><span class="co">## 2         species</span></span>
-<span><span class="co">## 3         species</span></span>
-<span><span class="co">## 4         species</span></span>
-<span><span class="co">## 5         species</span></span>
-<span><span class="co">## 6         species</span></span>
-<span><span class="co">## 7         species</span></span>
-<span><span class="co">## 8         species</span></span>
-<span><span class="co">## 9         species</span></span>
-<span><span class="co">## 10        species</span></span>
-<span><span class="co">## 11        species</span></span>
-<span><span class="co">## 12        species</span></span>
-<span><span class="co">## 13        species</span></span>
-<span><span class="co">## 14        species</span></span>
-<span><span class="co">## 15        species</span></span>
-<span><span class="co">## 16        species</span></span>
-<span><span class="co">## 17        species</span></span>
-<span><span class="co">## 18        species</span></span>
-<span><span class="co">## 19        species</span></span>
-<span><span class="co">## 20        species</span></span>
-<span><span class="co">## 21        species</span></span>
-<span><span class="co">## 22        species</span></span></code></pre>
-</details></details><details><summary><strong>retrieve children nodes from <code>itis</code></strong>
-</summary><div class="sourceCode" id="cb24"><pre class="downlit sourceCode r">
+</summary></details></details><details><summary><strong>retrieve children nodes from <code>itis</code></strong>
+</summary><div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># retrieve children taxa of the query organism stored in the correspondning database</span></span>
 <span><span class="fu">taxonomy</span><span class="op">(</span> organism <span class="op">=</span> <span class="st">"Arabidopsis"</span>, </span>
 <span>          db       <span class="op">=</span> <span class="st">"itis"</span>, </span>
 <span>          output   <span class="op">=</span> <span class="st">"children"</span> <span class="op">)</span></span></code></pre></div>
 <details><summary>
 Show output
-</summary><pre><code><span><span class="co">## <span style="color: #0000BB;">══</span>  1 queries  <span style="color: #0000BB;">═══════════════</span></span></span></code></pre>
-<pre><code><span><span class="co">## <span style="color: #00BB00;">✔  Found: </span> Arabidopsis</span></span>
-<span><span class="co">## <span style="color: #B2B2B2;">══</span>  Results  <span style="color: #B2B2B2;">═════════════════</span></span></span>
-<span><span class="co">## </span></span>
-<span><span class="co">## • Total: <span style="color: #00BB00;">1</span> </span></span>
-<span><span class="co">## • Found: <span style="color: #00BB00;">1</span> </span></span>
-<span><span class="co">## • Not Found: <span style="color: #00BB00;">0</span></span></span>
-<span><span class="co">## <span style="color: #0000BB;">══</span>  1 queries  <span style="color: #0000BB;">═══════════════</span></span></span></code></pre>
-<pre><code><span><span class="co">## <span style="color: #00BB00;">✔  Found: </span> Arabidopsis</span></span>
-<span><span class="co">## <span style="color: #B2B2B2;">══</span>  Results  <span style="color: #B2B2B2;">═════════════════</span></span></span>
-<span><span class="co">## </span></span>
-<span><span class="co">## • Total: <span style="color: #00BB00;">1</span> </span></span>
-<span><span class="co">## • Found: <span style="color: #00BB00;">1</span> </span></span>
-<span><span class="co">## • Not Found: <span style="color: #00BB00;">0</span></span></span></code></pre>
-<pre><code><span><span class="co">##    parentname parenttsn rankname             taxonname    tsn</span></span>
-<span><span class="co">## 1 Arabidopsis     23040  Species  Arabidopsis thaliana  23041</span></span>
-<span><span class="co">## 2 Arabidopsis     23040  Species   Arabidopsis arenosa 823130</span></span>
-<span><span class="co">## 3 Arabidopsis     23040  Species    Arabidopsis lyrata 823171</span></span>
-<span><span class="co">## 4 Arabidopsis     23040  Species Arabidopsis arenicola 823113</span></span></code></pre>
-</details></details><p>These results allow us to choose <code>subject</code> organisms for
+</summary></details></details><p>These results allow us to choose <code>subject</code> organisms for
 <a href="other-strata.html">Divergence Stratigraphy</a>.</p>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
@@ -496,7 +340,7 @@ Show output
 </div>
 
 <div class="pkgdown-footer-right">
-  <p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.0.</p>
+  <p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.1.</p>
 </div>
 
     </footer>

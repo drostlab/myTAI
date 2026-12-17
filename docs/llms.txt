@@ -1,23 +1,23 @@
-  
-  
+\
+\
 
-  
-  
+\
+\
 
-  
-  
+\
+\
 
 **myTAI** unlocks statistically-informed analysis of evolutionary
 signals hidden in the gene expression data (transcriptome)
 
-  
-  
+\
+\
 
-  
-  
+\
+\
 
-  
-  
+\
+\
 
 ``` R
 library(myTAI)
@@ -29,20 +29,20 @@ myTAI::plot_signature(example_phyex_set)
 
 ![plot_signature](reference/figures/plot_signature.svg)
 
-  
-  
+\
+\
 
-  
-  
+\
+\
 
-  
-  
+\
+\
 
-  
-  
+\
+\
 
-  
-  
+\
+\
 
 Initially inspired by the need to statistically evaluate the ‘molecular
 hourglass’ pattern that linked transcriptome evolution to 19th-century
@@ -51,43 +51,43 @@ facilitate fast and robust analysis of *any* transcriptome evolution
 patterns, from embryo development\[1\] to cancer progression and drug
 perturbation experiments.
 
-  
-  
+\
+\
 
-  
-  
+\
+\
 
 ------------------------------------------------------------------------
 
 ## What can `myTAIv2` do?
 
 ⚡ `Ultra-fast computations` → rapid permutation tests that scales to
-single-cell genomics.  
+single-cell genomics.\
 🦾 `Moved on from traditional R data structures to modern S7 classes` →
-optimised handling of large ‘phylo-expression’ datasets.  
+optimised handling of large ‘phylo-expression’ datasets.\
 🔨 `Break your hourglass` → uncover the genes driving your transcriptome
-evolution patterns.  
+evolution patterns.\
 ⌛ `Aesthetic plots` → publication-ready information-rich figures!
 
-  
-  
+\
+\
 
 Get started with myTAI →
 [🍹](https://drostlab.github.io/myTAI/articles/myTAI.md)
 
 ------------------------------------------------------------------------
 
-  
-  
+\
+\
 
-  
-  
+\
+\
 
-  
-  
+\
+\
 
-  
-  
+\
+\
 
 Cite myTAI for your own research.
 
@@ -98,11 +98,11 @@ Cite myTAI for your own research.
 And follow [`@DrostLab`](https://drostlab.com/) for more bioinformatics
 and digital biology software solutions.
 
-  
-  
+\
+\
 
-  
-  
+\
+\
 
 \[1\] some early studies include [Kalinka et al. (2010)
 Nature](https://www.nature.com/articles/nature09634), [Domazet-Lošo &
@@ -210,6 +210,8 @@ Functions to convert between dataframe and `BulkPhyloExpressionSet` or
   : Create Single-Cell PhyloExpressionSet from Expression Matrix
 - [`ScPhyloExpressionSet_from_seurat()`](https://drostlab.github.io/myTAI/reference/ScPhyloExpressionSet_from_seurat.md)
   : Convert Seurat Object to Single-Cell PhyloExpressionSet
+- [`ScPhyloExpressionSet_from_sce()`](https://drostlab.github.io/myTAI/reference/ScPhyloExpressionSet_from_sce.md)
+  : Convert SingleCellExperiment to Single-Cell PhyloExpressionSet
 - [`as_data_frame()`](https://drostlab.github.io/myTAI/reference/as_data_frame.md)
   : Convert BulkPhyloExpressionSet to Data Frame
 - [`check_PhyloExpressionSet()`](https://drostlab.github.io/myTAI/reference/check_PhyloExpressionSet.md)
@@ -329,7 +331,7 @@ Helper functions and metadata constants.
   : Save GATAI Analysis Results to PDF
 - [`gatai_animate_destruction()`](https://drostlab.github.io/myTAI/reference/gatai_animate_destruction.md)
   : Animate GATAI Destruction Process
-- [`print.TestResult`](https://drostlab.github.io/myTAI/reference/print.TestResult.md)
+- [`print()`](https://drostlab.github.io/myTAI/reference/print.TestResult.md)
   : Print Method for TestResult
 - [`rename_phyex_set()`](https://drostlab.github.io/myTAI/reference/rename_phyex_set.md)
   : Rename a PhyloExpressionSet

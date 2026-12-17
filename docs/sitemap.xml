@@ -23,6 +23,7 @@
 <url><loc>https://drostlab.github.io/myTAI/reference/PhyloExpressionSetBase.html</loc></url>
 <url><loc>https://drostlab.github.io/myTAI/reference/ScPhyloExpressionSet.html</loc></url>
 <url><loc>https://drostlab.github.io/myTAI/reference/ScPhyloExpressionSet_from_matrix.html</loc></url>
+<url><loc>https://drostlab.github.io/myTAI/reference/ScPhyloExpressionSet_from_sce.html</loc></url>
 <url><loc>https://drostlab.github.io/myTAI/reference/ScPhyloExpressionSet_from_seurat.html</loc></url>
 <url><loc>https://drostlab.github.io/myTAI/reference/TAI.html</loc></url>
 <url><loc>https://drostlab.github.io/myTAI/reference/TDI.html</loc></url>

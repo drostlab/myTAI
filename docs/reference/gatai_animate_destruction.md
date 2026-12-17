@@ -42,8 +42,7 @@ gatai_animate_destruction(
 
 - ...:
 
-  Additional arguments passed to
-  [`gataiR::gatai`](https://rdrr.io/pkg/gataiR/man/gatai.html).
+  Additional arguments passed to `gataiR::gatai`.
 
 ## Value
 
